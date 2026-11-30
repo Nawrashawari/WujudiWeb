@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Evil Taps" />
+  <meta name="theme-color" content="#ffffff" id="themeColorMeta" />
+  <title>Evil Taps</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card-bg: #000000;
+      --card-text: #ffffff;
+      --icon-color: #000000;
+      --sheet-bg: #ffffff;
+      --sheet-text: #111111;
+      --sheet-muted: #666666;
+      --sheet-border: #dcdcdc;
+    }
+
+    body.white-deck {
+      --bg: #000000;
+      --card-bg: #ffffff;
+      --card-text: #000000;
+      --icon-color: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      transition: background-color 0.18s ease;
+      touch-action: manipulation;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 100dvh;
+      padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+    }
+
+    .spacer {
+      flex: 1;
+      min-height: 8px;
+    }
+
+    .card {
+      width: min(360px, 88vw);
+      height: min(540px, 68dvh);
+      aspect-ratio: 2 / 3;
+      max-width: calc(68dvh * (2 / 3));
+      background-color: var(--card-bg);
+      color: var(--card-text);
+      border-radius: 50px;
+      border: none;
+      padding: 32px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 0.12s ease, background-color 0.18s ease, color 0.18s ease;
+      outline: none;
+    }
+
+    .card.pressing {
+      transform: scale(0.97);
+    }
+
+    .card-text {
+      font-size: clamp(1.65rem, 6.2vw, 2.35rem);
+      font-weight: 200;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .card-text::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bottom-bar {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 12px 0 6px;
+    }
+
+    .switch-btn {
+      background: transparent;
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+      color: var(--icon-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, color 0.18s ease;
+      outline: none;
+    }
+
+    .switch-btn:active {
+      transform: scale(0.9);
+    }
+
+    .switch-btn svg {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+
+    /* Import Deck Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--sheet-bg);
+      color: var(--sheet-text);
+      border-radius: 28px 28px 0 0;
+      padding: 24px 22px max(28px, env(safe-area-inset-bottom));
+      transform: translateY(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+    }
+
+    .modal-backdrop.open .sheet {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+      .sheet {
+        border-radius: 24px;
+        transform: translateY(20px) scale(0.97);
+      }
+      .modal-backdrop.open .sheet {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .sheet h2 {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .url-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1px solid var(--sheet-border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .url-input:focus {
+      border-color: #007aff;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sheet-btn {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s ease;
+    }
+
+    .sheet-btn:active {
+      opacity: 0.7;
+    }
+
+    .btn-primary {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #f2f2f7;
+      color: #111111;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      color: #007aff;
+    }
+
+    .file-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .file-row .sheet-btn {
+      flex: 1;
+      font-size: 0.9rem;
+      padding: 10px 12px;
+    }
+
+    .guide-text {
+      margin: 6px 0 4px;
+      font-size: 0.9rem;
+      color: var(--sheet-muted);
+    }
+
+    .guide-link {
+      display: inline-block;
+      color: #007aff;
+      text-decoration: underline;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--sheet-muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="spacer"></div>
+
+    <div
+      id="card"
+      class="card"
+      role="button"
+      tabindex="0"
+      aria-label="Draw card. Hold for 1 second to import a custom deck."
+    >
+      <div id="cardText" class="card-text">Tap to play with default set. Hold to import deck.</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="bottom-bar">
+      <button id="switchBtn" class="switch-btn" aria-label="Switch between black and white decks" title="Switch deck">
+        <!-- SF Symbol rectangle.stack equivalent -->
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="18" width="32" height="22" rx="5" />
+          <path d="M13 12.5H35" />
+          <path d="M17 7.5H31" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Deck Importer Sheet -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <h2 id="sheetTitle">Enter Deck URL</h2>
+      <input
+        id="deckUrlInput"
+        class="url-input"
+        type="url"
+        placeholder="https://raw.githubusercontent.com/.../deck.deck"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+      <div class="sheet-actions">
+        <button id="loadDeckBtn" class="sheet-btn btn-primary">Load Deck</button>
+        <div class="file-row">
+          <button id="loadUltimateBtn" class="sheet-btn btn-secondary">Load Ultimate Deck</button>
+          <button id="uploadFileBtn" class="sheet-btn btn-secondary">Upload .deck</button>
+        </div>
+        <button id="resetDeckBtn" class="sheet-btn btn-secondary" style="display: none;">Reset to Default Deck</button>
+        <button id="cancelBtn" class="sheet-btn btn-cancel">Cancel</button>
+      </div>
+      <input id="fileInput" type="file" accept=".deck,.txt,.js" hidden />
+
+      <p class="guide-text">Learn how to create custom decks</p>
+      <a
+        class="guide-link"
+        href="https://github.com/Nawrashawari/Decks/blob/main/README.md"
+        target="_blank"
+        rel="noopener noreferrer"
+      >View Custom Deck Guide</a>
+      <div id="deckCountNote" class="status-note"></div>
+    </div>
+  </div>
+
+  <script>
+    const ULTIMATE_DECK_URL =
+      "https://raw.githubusercontent.com/Nawrashawari/Decks/refs/heads/main/Ultimate.deck";
+
+    const defaultWhiteCards = [
+      "A surprise party for one.",
+      "A burrito the size of a baby.",
+      "The last slice of pizza.",
+      "Elon Musk’s Twitter feed.",
+      "Using a toaster in the bath.",
+      "Overpriced avocado toast.",
+      "A highly questionable life choice.",
+      "A failed TikTok dance challenge.",
+      "Watching reality TV for the plot.",
+      "Texting your ex at 3am.",
+      "Drinking wine straight from the bottle.",
+      "A FaceTime call with no warning.",
+      "Duct taping your life together.",
+      "A Zoom meeting with no pants.",
+      "Eating cereal with a fork.",
+      "Arguing with strangers on the internet.",
+      "Forgetting why you walked into the room.",
+      "Liking your own Instagram post.",
+      "Trying to explain NFTs to your grandma.",
+      "A coffee addiction that’s getting out of hand.",
+      "Netflix, but not chilling.",
+      "Wearing sunglasses indoors.",
+      "Calling your pet your best friend.",
+      "Ghosting someone in real life.",
+      "Blaming your problems on Mercury retrograde.",
+      "Running out of toilet paper at the worst moment.",
+      "A group text that never ends.",
+      "Opening 37 browser tabs and not closing them.",
+      "Making plans you know you’ll cancel.",
+      "Trying to do yoga with zero flexibility.",
+      "Binge-watching shows until 4am.",
+      "Pretending to be on mute during a Zoom call.",
+      "Quoting memes as if they're real advice.",
+      "Sending a risky text and immediately regretting it.",
+      "Eating chips with chopsticks to avoid greasy fingers.",
+      "Being fashionably late to your own event.",
+      "Scrolling through Instagram instead of sleeping.",
+      "Spilling hot coffee on your lap during a work call.",
+      "Convincing yourself you're ‘adulting’ because you did laundry.",
+      "A year’s worth of bad decisions.",
+      "Pretending to understand cryptocurrency.",
+      "Accidentally liking a 4-year-old Instagram photo.",
+      "Taking a selfie with your pet, but they won’t cooperate.",
+      "An emergency stash of candy.",
+      "Having 25 alarms set but still oversleeping.",
+      "Watching cooking shows but never cooking anything.",
+      "Unsubscribing from emails you never signed up for.",
+      "Doing absolutely nothing, and loving it.",
+      "Singing in the shower like you're on stage.",
+      "Hitting snooze for the 5th time.",
+      "Your phone dying at 1% battery.",
+      "Making a Pinterest board you'll never use."
+    ];
+
+    const defaultBlackCards = [
+      "_ + _ = The story of my life.",
+      "In 2022, the internet broke because of _.",
+      "You know you're really stressed when you start _.",
+      "If 2021 taught us anything, it’s _.",
+      "Next on my bucket list: _ while _.",
+      "I never expected _ to be the solution to all my problems.",
+      "The secret to happiness? It’s _.",
+      "The best excuse for being late is _.",
+      "_ is the key to a long and healthy life.",
+      "The world would be a better place if we all embraced _.",
+      "The internet is obsessed with _ this week.",
+      "_ is the new yoga.",
+      "When life gives you _, make _.",
+      "My therapist says I need more _ in my life.",
+      "Don’t talk to me before I’ve had my _.",
+      "The weirdest thing I’ve ever done is _.",
+      "The biggest scandal of the decade was _.",
+      "_ is my guilty pleasure, no shame.",
+      "I just can't handle _ on Mondays.",
+      "Step one: _. Step two: _. Step three: profit.",
+      "_ is the reason I can't sleep at night.",
+      "I'm officially too old for _.",
+      "The best party trick is _.",
+      "Surprisingly, _ is a lot harder than it looks.",
+      "My family doesn’t talk about the time _ happened.",
+      "_ is definitely not allowed in public spaces.",
+      "The secret ingredient to any great recipe is _.",
+      "_ is how I met your mother.",
+      "My most embarrassing moment involves _.",
+      "The worst advice I ever got: _.",
+      "The thing no one prepares you for in adulthood is _.",
+      "They say _ is the root of all evil.",
+      "I’m totally addicted to _ and I’m not even sorry.",
+      "My most irrational fear? _.",
+      "If _ were a crime, I’d be serving life in prison.",
+      "My midlife crisis will definitely involve _.",
+      "_ is how I imagine my retirement going.",
+      "_ is the plot twist I didn’t see coming.",
+      "_ was the weirdest trend of the decade.",
+      "_ is my plan B for when everything else fails.",
+      "The worst thing about working from home is _.",
+      "If I had a million dollars, I’d spend it on _.",
+      "You’ll never guess what _ was trending on Twitter this week.",
+      "The only thing standing between me and success is _.",
+      "_ is the best way to make friends in 2024.",
+      "No one ever talks about how hard _ is."
+    ];
+
+    let currentDeck = "black";
+    let whiteCardResponses = [...defaultWhiteCards];
+    let blackCardResponses = [...defaultBlackCards];
+    let isCustomDeck = false;
+
+    const cardEl = document.getElementById("card");
+    const cardTextEl = document.getElementById("cardText");
+    const switchBtn = document.getElementById("switchBtn");
+    const themeColorMeta = document.getElementById("themeColorMeta");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const deckUrlInput = document.getElementById("deckUrlInput");
+    const loadDeckBtn = document.getElementById("loadDeckBtn");
+    const loadUltimateBtn = document.getElementById("loadUltimateBtn");
+    const uploadFileBtn = document.getElementById("uploadFileBtn");
+    const resetDeckBtn = document.getElementById("resetDeckBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const fileInput = document.getElementById("fileInput");
+    const deckCountNote = document.getElementById("deckCountNote");
+
+    function haptic() {
+      if (navigator.vibrate) navigator.vibrate(20);
+    }
+
+    function getRandomResponse(deck) {
+      const list = deck === "white" ? whiteCardResponses : blackCardResponses;
+      if (!list.length) return "No cards available";
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function updateTheme() {
+      const isWhite = currentDeck === "white";
+      document.body.classList.toggle("white-deck", isWhite);
+      themeColorMeta.setAttribute("content", isWhite ? "#000000" : "#ffffff");
+    }
+
+    function drawCard() {
+      cardTextEl.textContent = getRandomResponse(currentDeck);
+      haptic();
+    }
+
+    function toggleDeck() {
+      currentDeck = currentDeck === "white" ? "black" : "white";
+      updateTheme();
+      drawCard();
+    }
+
+    function updateDeckMeta() {
+      deckCountNote.textContent =
+        `Loaded: ${blackCardResponses.length.toLocaleString()} black • ${whiteCardResponses.length.toLocaleString()} white`;
+      resetDeckBtn.style.display = isCustomDeck ? "block" : "none";
+    }
+
+    function openSheet() {
+      updateDeckMeta();
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSheet() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function extractCards(content, keyword) {
+      const regex = new RegExp(keyword + "\\s*=\\s*\\[([\\s\\S]*?)\\]");
+      const match = content.match(regex);
+      if (!match) return null;
+
+      const cards = [];
+      const stringRegex = /"((?:\\.|[^"\\])*)"/g;
+      let m;
+      while ((m = stringRegex.exec(match[1])) !== null) {
+        const cleaned = m[1].replace(/\\"/g, '"').replace(/\\n/g, "\n").trim();
+        if (cleaned) cards.push(cleaned);
+      }
+      return cards.length ? cards : null;
+    }
+
+    function parseAndApplyDeck(fileContents, sourceLabel) {
+      const newWhite = extractCards(fileContents, "whiteCardResponses");
+      const newBlack = extractCards(fileContents, "blackCardResponses");
+
+      if (!newWhite || !newBlack) {
+        alert("Invalid deck format. Make sure the file defines whiteCardResponses and blackCardResponses arrays.");
+        return false;
+      }
+
+      whiteCardResponses = newWhite;
+      blackCardResponses = newBlack;
+      isCustomDeck = true;
+      cardTextEl.textContent = sourceLabel || "Deck loaded successfully!";
+      haptic();
+      closeSheet();
+      return true;
+    }
+
+    async function fetchDeck(urlString) {
+      const trimmed = (urlString || "").trim();
+      if (!trimmed) {
+        alert("Invalid URL.");
+        return;
+      }
+
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(trimmed);
+      } catch {
+        alert("Invalid URL.");
+        return;
+      }
+
+      loadDeckBtn.disabled = true;
+      loadDeckBtn.textContent = "Loading...";
+      loadUltimateBtn.disabled = true;
+
+      try {
+        const res = await fetch(parsedUrl.toString());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        parseAndApplyDeck(text, "Deck loaded successfully!");
+      } catch (err) {
+        alert(
+          `Failed to load deck: ${err.message}\n\nNote: Web browsers require CORS-enabled hosts like raw.githubusercontent.com. For other files, use "Upload .deck".`
+        );
+      } finally {
+        loadDeckBtn.disabled = false;
+        loadDeckBtn.textContent = "Load Deck";
+        loadUltimateBtn.disabled = false;
+      }
+    }
+
+    // Tap & 1-second Long Press handling
+    let pressTimer = null;
+    let longPressTriggered = false;
+    let pointerActive = false;
+
+    cardEl.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    cardEl.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      pointerActive = true;
+      longPressTriggered = false;
+      cardEl.classList.add("pressing");
+
+      pressTimer = setTimeout(() => {
+        longPressTriggered = true;
+        pointerActive = false;
+        cardEl.classList.remove("pressing");
+        haptic();
+        openSheet();
+      }, 1000);
+    });
+
+    function cancelPress(shouldDraw) {
+      if (pressTimer) {
+        clearTimeout(pressTimer);
+        pressTimer = null;
+      }
+      cardEl.classList.remove("pressing");
+      if (pointerActive && shouldDraw && !longPressTriggered) {
+        drawCard();
+      }
+      pointerActive = false;
+    }
+
+    cardEl.addEventListener("pointerup", () => cancelPress(true));
+    cardEl.addEventListener("pointercancel", () => cancelPress(false));
+    cardEl.addEventListener("pointerleave", () => cancelPress(false));
+
+    // Switch deck button
+    switchBtn.addEventListener("click", toggleDeck);
+
+    // Sheet buttons
+    loadDeckBtn.addEventListener("click", () => fetchDeck(deckUrlInput.value));
+    loadUltimateBtn.addEventListener("click", () => {
+      deckUrlInput.value = ULTIMATE_DECK_URL;
+      fetchDeck(ULTIMATE_DECK_URL);
+    });
+
+    uploadFileBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => parseAndApplyDeck(reader.result, "Deck loaded successfully!");
+      reader.onerror = () => alert("Failed to read deck file.");
+      reader.readAsText(file);
+      fileInput.value = "";
+    });
+
+    resetDeckBtn.addEventListener("click", () => {
+      whiteCardResponses = [...defaultWhiteCards];
+      blackCardResponses = [...defaultBlackCards];
+      isCustomDeck = false;
+      cardTextEl.textContent = "Default deck restored.";
+      closeSheet();
+    });
+
+    cancelBtn.addEventListener("click", closeSheet);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeSheet();
+    });
+
+    deckUrlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") fetchDeck(deckUrlInput.value);
+    });
+
+    // Keyboard shortcuts for desktop
+    document.addEventListener("keydown", (e) => {
+      if (modalBackdrop.classList.contains("open")) {
+        if (e.key === "Escape") closeSheet();
+        return;
+      }
+      if (e.code === "Space" || e.key === "Enter") {
+        e.preventDefault();
+        drawCard();
+      } else if (e.key.toLowerCase() === "s") {
+        toggleDeck();
+      } else if (e.key.toLowerCase() === "i") {
+        openSheet();
+      }
+    });
+
+    // Auto-load deck if ?deck=<url> is present
+    const params = new URLSearchParams(window.location.search);
+    const paramDeck = params.get("deck");
+    if (paramDeck) {
+      deckUrlInput.value = paramDeck;
+      fetchDeck(paramDeck);
+    }
+
+    updateTheme();
+  </script>
+</body>
+</html>
