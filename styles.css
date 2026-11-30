@@ -156,6 +156,11 @@ body::before {
     border-radius: 50%;
 }
 
+.nav-dot-resume {
+    background: var(--cyan);
+    box-shadow: 0 0 12px rgba(120, 213, 215, 0.7);
+}
+
 .nav-dot-taps {
     background: var(--rose);
     box-shadow: 0 0 12px rgba(217, 134, 159, 0.7);

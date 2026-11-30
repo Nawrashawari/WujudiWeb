@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Nawras Hawari — Technical Project Coordinator, System Designer, and creative problem solver in Knoxville, Tennessee.">
+    <title>Nawras Hawari — Resume | Wujudi</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cfilter id='g' x='-80%25' y='-80%25' width='260%25' height='260%25'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='7' flood-color='%23000000' flood-opacity='.72'/%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='3' flood-color='%23ffffff' flood-opacity='.55'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='16' fill='white' filter='url(%23g)'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --ink: #f6f1e8;
+            --soft: rgba(246, 241, 232, 0.76);
+            --muted: #b9b2a7;
+            --line: rgba(246, 241, 232, 0.14);
+            --card: rgba(246, 241, 232, 0.035);
+            --card-strong: rgba(246, 241, 232, 0.06);
+            --cyan: #78d5d7;
+            --gold: #e0bd62;
+            --rose: #d9869f;
+            --green: #8ccf8a;
+            --void: #090a0d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--void);
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 14% 6%, rgba(120, 213, 215, 0.14), transparent 34rem),
+                radial-gradient(circle at 86% 18%, rgba(217, 134, 159, 0.11), transparent 30rem),
+                radial-gradient(circle at 50% 70%, rgba(224, 189, 98, 0.06), transparent 36rem),
+                linear-gradient(160deg, #090a0d 0%, #120f0d 46%, #071012 100%);
+            background-attachment: fixed;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(246, 241, 232, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(246, 241, 232, 0.025) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: radial-gradient(circle at center, black, transparent 82%);
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 82%);
+        }
+
+        a {
+            color: var(--cyan);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sticky Apple-style Local Nav in Wujudi palette */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 10, 13, 0.72);
+            backdrop-filter: saturate(160%) blur(16px);
+            -webkit-backdrop-filter: saturate(160%) blur(16px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .top-nav-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 14px clamp(18px, 4vw, 36px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 180ms ease;
+        }
+
+        .back-link:hover {
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 16px;
+            background: var(--line);
+        }
+
+        .nav-name {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(246, 241, 232, 0.2);
+            background: rgba(246, 241, 232, 0.05);
+            color: var(--ink);
+            font: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 200ms ease, background 200ms ease, transform 150ms ease, box-shadow 200ms ease;
+        }
+
+        .pill-btn:hover {
+            text-decoration: none;
+            border-color: rgba(120, 213, 215, 0.65);
+            box-shadow: 0 0 22px rgba(120, 213, 215, 0.18);
+        }
+
+        .pill-btn:active {
+            transform: scale(0.96);
+        }
+
+        .pill-btn.primary {
+            background: var(--ink);
+            color: var(--void);
+            border-color: var(--ink);
+        }
+
+        .pill-btn.primary:hover {
+            background: #ffffff;
+            box-shadow: 0 0 26px rgba(246, 241, 232, 0.28);
+        }
+
+        /* Layout Container */
+        .page {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: clamp(44px, 7vw, 88px) clamp(18px, 4vw, 36px) 96px;
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+            gap: clamp(28px, 5vw, 64px);
+            align-items: center;
+            margin-bottom: clamp(56px, 8vw, 96px);
+        }
+
+        .hero.no-photo {
+            grid-template-columns: 1fr;
+        }
+
+        .kicker {
+            margin: 0 0 14px;
+            color: var(--cyan);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            font-size: clamp(2.8rem, 6.8vw, 5.4rem);
+            font-weight: 800;
+            line-height: 0.96;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #ffffff 10%, #f6f1e8 55%, #b9b2a7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .role-line {
+            margin: 0 0 20px;
+            font-size: clamp(1.05rem, 2vw, 1.35rem);
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .summary {
+            margin: 0 0 26px;
+            color: var(--soft);
+            font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+            max-width: 60ch;
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .meta-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .portrait-frame {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            max-width: 340px;
+            width: 100%;
+            margin-left: auto;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: #141416;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 48px rgba(120, 213, 215, 0.08);
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            filter: contrast(1.04);
+        }
+
+        /* Metrics Strip */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: clamp(56px, 8vw, 92px);
+        }
+
+        .metric-card {
+            padding: 22px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background: var(--card);
+        }
+
+        .metric-value {
+            font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .metric-card:nth-child(1) .metric-value { color: var(--cyan); }
+        .metric-card:nth-child(2) .metric-value { color: var(--green); }
+        .metric-card:nth-child(3) .metric-value { color: var(--gold); }
+        .metric-card:nth-child(4) .metric-value { color: var(--rose); }
+
+        .metric-label {
+            font-size: 0.84rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        /* Section Headings */
+        section {
+            margin-bottom: clamp(56px, 8vw, 92px);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 14px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: clamp(1.65rem, 3vw, 2.3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .section-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .job-card {
+            padding: clamp(20px, 3vw, 30px);
+            border-radius: 22px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            transition: border-color 200ms ease, background 200ms ease;
+        }
+
+        .job-card:hover {
+            border-color: rgba(246, 241, 232, 0.24);
+            background: var(--card-strong);
+        }
+
+        .job-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 20px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .job-company {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .job-dates {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--cyan);
+            white-space: nowrap;
+        }
+
+        .job-sub {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 16px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            font-size: 0.94rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .job-location {
+            color: var(--muted);
+            font-weight: 500;
+            font-size: 0.84rem;
+        }
+
+        .role-divider {
+            margin: 20px 0 16px;
+            border: none;
+            border-top: 1px dashed var(--line);
+        }
+
+        .job-list {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--soft);
+            font-size: 0.94rem;
+        }
+
+        .job-list li {
+            margin-bottom: 7px;
+        }
+
+        .job-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Skills & Certs */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .skill-box {
+            padding: 22px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background: var(--card);
+        }
+
+        .skill-box h3 {
+            margin: 0 0 14px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink);
+            background: rgba(246, 241, 232, 0.06);
+            border: 1px solid rgba(246, 241, 232, 0.12);
+        }
+
+        /* Quotes (Apple editorial callout cards) */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .quote-card {
+            margin: 0;
+            padding: 24px;
+            border-radius: 22px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .quote-card.featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(120, 213, 215, 0.08), rgba(217, 134, 159, 0.06));
+            border-color: rgba(120, 213, 215, 0.25);
+        }
+
+        .quote-card p {
+            margin: 0;
+            font-size: 0.98rem;
+            line-height: 1.58;
+            color: var(--ink);
+        }
+
+        .quote-card.featured p {
+            font-size: clamp(1.08rem, 1.8vw, 1.26rem);
+            font-weight: 500;
+        }
+
+        .quote-card footer {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        /* Story / Mindset */
+        .story-card {
+            padding: clamp(24px, 4vw, 38px);
+            border-radius: 24px;
+            border: 1px solid var(--line);
+            background: linear-gradient(150deg, rgba(246, 241, 232, 0.045), rgba(120, 213, 215, 0.03));
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px 36px;
+        }
+
+        .story-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .story-card p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--soft);
+        }
+
+        .page-footer {
+            padding-top: 28px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .portrait-frame {
+                margin: 0;
+                max-width: 240px;
+                order: -1;
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .skills-grid,
+            .quotes-grid,
+            .story-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .nav-name,
+            .nav-divider {
+                display: none;
+            }
+
+            .pill-btn {
+                padding: 6px 11px;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Clean, ATS-friendly Light Mode when Printing / Saving as PDF */
+        @media print {
+            @page {
+                margin: 0.55in;
+            }
+
+            html, body {
+                background: #ffffff !important;
+                color: #111111 !important;
+                font-size: 10.5pt;
+                line-height: 1.4;
+            }
+
+            body::before,
+            .top-nav,
+            .portrait-frame,
+            .page-footer,
+            .story-section {
+                display: none !important;
+            }
+
+            .page {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .hero {
+                display: block;
+                margin-bottom: 18px;
+            }
+
+            h1 {
+                font-size: 24pt;
+                margin-bottom: 4px;
+                background: none;
+                -webkit-text-fill-color: #111111;
+                color: #111111;
+            }
+
+            .kicker {
+                color: #444444;
+                margin-bottom: 4px;
+            }
+
+            .role-line,
+            .job-company,
+            .job-sub,
+            .section-head h2,
+            .skill-box h3,
+            .quote-card p {
+                color: #111111 !important;
+            }
+
+            .summary,
+            .meta-row,
+            .job-list,
+            .job-location,
+            .job-dates,
+            .metric-label,
+            .quote-card footer {
+                color: #333333 !important;
+            }
+
+            a {
+                color: #111111 !important;
+                text-decoration: none;
+            }
+
+            .metrics {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+                margin-bottom: 18px;
+            }
+
+            .metric-card,
+            .job-card,
+            .skill-box,
+            .quote-card {
+                background: transparent !important;
+                border: 1px solid #d4d4d4 !important;
+                border-radius: 8px;
+                padding: 10px 12px;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+
+            .metric-value {
+                font-size: 14pt;
+                color: #111111 !important;
+            }
+
+            section {
+                margin-bottom: 18px;
+            }
+
+            .section-head {
+                margin-bottom: 10px;
+                padding-bottom: 4px;
+                border-bottom: 1px solid #222222;
+            }
+
+            .section-head h2 {
+                font-size: 13pt;
+            }
+
+            .tag {
+                background: #f3f3f3 !important;
+                border-color: #cccccc !important;
+                color: #111111 !important;
+                padding: 2px 7px;
+                font-size: 8.5pt;
+            }
+
+            .quotes-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-nav">
+        <div class="top-nav-inner">
+            <div class="nav-left">
+                <a class="back-link" href="/">← Wujudi</a>
+                <span class="nav-divider" aria-hidden="true"></span>
+                <span class="nav-name">Nawras Hawari</span>
+            </div>
+            <nav class="nav-actions" aria-label="Resume actions">
+                <a class="pill-btn" href="#experience">Experience</a>
+                <a class="pill-btn" href="#feedback">Feedback</a>
+                <a class="pill-btn" href="mailto:nawrashawari@gmail.com">Contact</a>
+                <button class="pill-btn primary" type="button" onclick="window.print()">Save PDF</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <!-- Hero -->
+        <section class="hero" id="hero">
+            <div>
+                <p class="kicker">Thinker · Learner · Creative · Problem Solver</p>
+                <h1>Nawras Hawari</h1>
+                <p class="role-line">Technical Project Coordinator &amp; System Designer</p>
+                <p class="summary">
+                    Adaptive quick learner who thrives in fast-paced, constantly changing environments. I take pride in digging deep into how systems work, asking the right questions, and bringing a fresh perspective to make processes cleaner, faster, and more resilient.
+                </p>
+                <div class="meta-row">
+                    <span class="meta-item"><span class="meta-dot"></span>Knoxville, Tennessee</span>
+                    <span class="meta-item"><span class="meta-dot"></span><a href="mailto:naw@wujudi.com">naw@wujudi.com</a></span>
+                    <span class="meta-item"><span class="meta-dot"></span><a href="https://www.linkedin.com/in/nawras-hawari-4a4106208" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span>
+                </div>
+            </div>
+
+            <div class="portrait-frame" id="portraitFrame">
+                <img src="naw.jpg" alt="Nawras Hawari" onerror="document.getElementById('portraitFrame').remove(); document.getElementById('hero').classList.add('no-photo');" />
+            </div>
+        </section>
+
+        <!-- Impact Highlights -->
+        <div class="metrics" aria-label="Career impact highlights">
+            <div class="metric-card">
+                <div class="metric-value">+113%</div>
+                <div class="metric-label">Call volume over site average at AppleCare (+49% vs. team)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">-32.3%</div>
+                <div class="metric-label">Faster average handle time vs. site average with high quality</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">-56.3%</div>
+                <div class="metric-label">Reduction in after-call work through custom workflows</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">$10K+</div>
+                <div class="metric-label">Inventory loss uncovered &amp; prevented via new tracking process</div>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <section id="experience">
+            <div class="section-head">
+                <h2>Experience</h2>
+                <span class="section-tag">2019 — Present</span>
+            </div>
+
+            <div class="timeline">
+                <!-- Adams Telecom Systems -->
+                <article class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-company">Adams Telecom Systems</h3>
+                        <span class="job-dates">July 2025 — Present</span>
+                    </div>
+                    <div class="job-sub">
+                        <span>Technical Project Coordinator | System Designer</span>
+                        <span class="job-location">Maryville, TN (Hybrid)</span>
+                    </div>
+                    <ul class="job-list">
+                        <li>Coordinate end-to-end commercial project delivery spanning site evaluation, planning, vendor sourcing, setup, and deployment.</li>
+                        <li>Serve as client-facing technical lead, translating complex solutions into clear presentations and running end-user training sessions.</li>
+                        <li>Design, configure, and install commercial telecommunications, VoIP, call center software, networking, and A/V systems.</li>
+                        <li>Build repeatable operational processes to reduce deployment errors, save team time, and identify upgrade opportunities during active projects.</li>
+                    </ul>
+
+                    <hr class="role-divider">
+
+                    <div class="job-header">
+                        <span class="job-sub" style="margin:0;">IT Technician</span>
+                        <span class="job-dates">April 2025 — July 2025</span>
+                    </div>
+                    <ul class="job-list" style="margin-top: 10px;">
+                        <li>Installed, configured, and troubleshot on-site CPE hardware, networking infrastructure, structured cabling, surveillance, and backup systems.</li>
+                        <li>Maintained service ticketing documentation, delivered client training, and collaborated on field workflow improvements.</li>
+                    </ul>
+                </article>
+
+                <!-- Apple -->
+                <article class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-company">Apple</h3>
+                        <span class="job-dates">January 2024 — September 2024</span>
+                    </div>
+                    <div class="job-sub">
+                        <span>Technical Support Advisor — AppleCare</span>
+                        <span class="job-location">Raleigh, NC</span>
+                    </div>
+                    <ul class="job-list">
+                        <li>Handled 113.1% more calls than site average (49.1% over team), improved average handle time by 32.3%, and reduced after-call work by 56.3% through disciplined multitasking and empathy-first troubleshooting.</li>
+                        <li>Designed and built a scalable internal Resource Hub web app following Apple UI and design standards to streamline cross-department access to tools and documentation.</li>
+                        <li>Developed a systematic troubleshooting methodology Keynote for team training and coordinated production prototypes for team recognition cards and notebooks.</li>
+                    </ul>
+
+                    <hr class="role-divider">
+
+                    <div class="job-header">
+                        <span class="job-sub" style="margin:0;">Technical Specialist &amp; Store Wellness Champion</span>
+                        <span class="job-dates">December 2021 — January 2024</span>
+                    </div>
+                    <ul class="job-list" style="margin-top: 10px;">
+                        <li>Led part-time specialists at West Town Mall (R203) in customer sessions and core metrics, boosting customer rapport and business service sign-ups.</li>
+                        <li>Led concept, design, validation, and production of custom Apple-branded team recognition notebooks in partnership with Apple Reprographics.</li>
+                        <li>Served as Store Wellness Champion (Dec 2022 — Oct 2023), launching monthly health initiatives and presenting Keynotes on benefits and team resources.</li>
+                    </ul>
+                </article>
+
+                <!-- Best Buy / Signature Retail -->
+                <article class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-company">Best Buy Project Team &amp; Signature Retail Services</h3>
+                        <span class="job-dates">Aug 2023 — Jan 2024 · Oct 2024 — Mar 2025</span>
+                    </div>
+                    <div class="job-sub">
+                        <span>Visual Merchandising Specialist &amp; Retail Merchandiser</span>
+                        <span class="job-location">Tennessee &amp; North Carolina</span>
+                    </div>
+                    <ul class="job-list">
+                        <li>Executed complex interactive display setups, AV support, built-in appliance installations, signage, and product security hardware on tight store timelines.</li>
+                        <li>Managed store resets, planograms, inventory down-stocking, and onboarding new team members through hands-on job shadowing.</li>
+                    </ul>
+                </article>
+
+                <!-- Geek Squad -->
+                <article class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-company">Geek Squad</h3>
+                        <span class="job-dates">March 2020 — December 2021</span>
+                    </div>
+                    <div class="job-sub">
+                        <span>Advanced Repair Agent</span>
+                        <span class="job-location">Knoxville, TN</span>
+                    </div>
+                    <ul class="job-list">
+                        <li>Led Apple hardware escalations, diagnostics, and cross-team coordination between Geek Squad and Apple, cutting resolution times and repair errors.</li>
+                        <li>Uncovered over $10K in Apple parts loss caused by inventory gaps; built and rolled out a simplified part storage, tracking, and invoice workflow for management and agents.</li>
+                    </ul>
+                </article>
+
+                <!-- Weigel's -->
+                <article class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-company">Weigel's Inc.</h3>
+                        <span class="job-dates">September 2019 — September 2020</span>
+                    </div>
+                    <div class="job-sub">
+                        <span>Store Associate</span>
+                        <span class="job-location">Knoxville, TN</span>
+                    </div>
+                    <ul class="job-list">
+                        <li>Trained new associates, audited inventory and replenishment orders across district stores, and stepped in as independent shift lead across multiple locations.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills & Certifications -->
+        <section id="skills">
+            <div class="section-head">
+                <h2>Capabilities &amp; Credentials</h2>
+                <span class="section-tag">Systems · Design · Delivery</span>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Systems &amp; Infrastructure</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">Audio Visual System Design</span>
+                        <span class="tag">Commercial Telecom &amp; VoIP</span>
+                        <span class="tag">Call Center Systems</span>
+                        <span class="tag">Network Deployment</span>
+                        <span class="tag">Structured Cabling &amp; CPE</span>
+                        <span class="tag">Hardware Diagnostics</span>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h3>Leadership &amp; Process</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">End-to-End Project Delivery</span>
+                        <span class="tag">Client-Facing Solution Design</span>
+                        <span class="tag">Technical Training</span>
+                        <span class="tag">Workflow Optimization</span>
+                        <span class="tag">Vendor Sourcing</span>
+                        <span class="tag">Escalation Management</span>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h3>Design, Web &amp; Certs</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">Apple Certified iPhone Technician (ACiT)</span>
+                        <span class="tag">UI &amp; Web Development</span>
+                        <span class="tag">Keynote &amp; Presentations</span>
+                        <span class="tag">Sketch &amp; Pages</span>
+                        <span class="tag">Rapid Prototyping</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback / Quotes -->
+        <section id="feedback">
+            <div class="section-head">
+                <h2>What People Say</h2>
+                <span class="section-tag">Managers &amp; Customers</span>
+            </div>
+
+            <div class="quotes-grid">
+                <blockquote class="quote-card featured">
+                    <p>“Nawras has demonstrated many strengths throughout the year, but two specific ones to highlight are nimble learning and resourcefulness. He is one of the most adept at finding solutions through outside means, and using that knowledge to solve customer issues efficiently. He doesn't stop there though—he takes the time to share these resources with the team.”</p>
+                    <footer>— Carlos Bayola, Senior Manager, Apple R203</footer>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p>“Self development is a strength for Nawras. He takes consistent action to develop new skills and find ways to apply his strengths to new issues. In his role as Technical Specialist this translates well into his skills and ability to troubleshoot, diagnose, and resolve.”</p>
+                    <footer>— Christin Disler, Senior Manager, Apple R203</footer>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p>“This rep was brilliant and solved a problem customer service or the repair department hadn't been able to for 2 years. My previous iPad Pro's USB-C connection wouldn't work. This guy showed me how to charge it through the keyboard.”</p>
+                    <footer>— AppleCare Customer</footer>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p>“You do a really great job at customer service, and I think you have a great interaction with everybody you deal with.”</p>
+                    <footer>— Amanda Radder, Geek Squad Manager</footer>
+                </blockquote>
+
+                <blockquote class="quote-card">
+                    <p>“He was extremely helpful and very meticulous. I was very impressed with his customer service and he was truly very willing to help. By far hands down the best experience I've had in the Apple Store.”</p>
+                    <footer>— Genius Bar Customer</footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Personal Story -->
+        <section class="story-section" id="story">
+            <div class="section-head">
+                <h2>The Throughline</h2>
+                <span class="section-tag">Curiosity &amp; Craft</span>
+            </div>
+
+            <div class="story-card">
+                <div>
+                    <h3>Taking Things Apart to Build Better Ones</h3>
+                    <p>
+                        I've always had an insatiable curiosity—taking things apart, asking too many questions, fixing what's broken, and building new tools out of whatever scraps are on hand. Once I heard someone describe what an engineer actually does—solve real problems and design cleaner systems—everything clicked.
+                    </p>
+                </div>
+                <div>
+                    <h3>Where It's Headed</h3>
+                    <p>
+                        Since moving to the U.S. in 2019, I've built my path hands-on across repairs, Apple retail and AppleCare, and commercial telecom, networking, and AV system design. Long-term, my dream is to pursue a PhD in astrophysics and contribute something genuinely new to human understanding.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>Nawras Hawari · Knoxville, TN</span>
+            <div class="footer-links">
+                <a href="/">Wujudi</a>
+                <a href="/taps">Evil Taps</a>
+                <a href="https://www.linkedin.com/in/nawras-hawari-4a4106208" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:nawrashawari@gmail.com">Email</a>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
