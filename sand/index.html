@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sand" />
+  <meta name="theme-color" content="#000000" />
+  <title>Sand</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      touch-action: none;
+    }
+
+    #canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .ui-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+    }
+
+    .top-row {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .tool-btn {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, color 0.15s ease;
+      outline: none;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.88);
+    }
+
+    .tool-btn.active {
+      color: #ffd60a;
+    }
+
+    .tool-btn svg {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+
+    .size-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .size-btn svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .size-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.55);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .color-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2.4vw, 14px);
+      pointer-events: auto;
+      padding-bottom: 4px;
+    }
+
+    .color-swatch {
+      width: clamp(42px, 11.5vw, 50px);
+      height: clamp(42px, 11.5vw, 50px);
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      outline: none;
+    }
+
+    .color-swatch:active {
+      transform: scale(0.9);
+    }
+
+    .color-swatch.selected {
+      border-color: #ffd60a;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.7) inset;
+    }
+
+    .picker-wrap {
+      position: relative;
+      width: clamp(42px, 11.5vw, 50px);
+      height: clamp(42px, 11.5vw, 50px);
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(#ff3b30, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55, #ff3b30);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+
+    .picker-wrap:active {
+      transform: scale(0.9);
+    }
+
+    .picker-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid #000000;
+      pointer-events: none;
+    }
+
+    #colorPicker {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div class="ui-layer">
+    <div class="top-row">
+      <div class="toolbar">
+        <!-- Clear Canvas (1st tap: clear sand, 2nd tap when empty: clear lines) -->
+        <button id="clearBtn" class="tool-btn" aria-label="Clear canvas" title="Clear sand (tap again to clear lines)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18" />
+            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+          </svg>
+        </button>
+
+        <!-- Pencil Mode -->
+        <button id="pencilBtn" class="tool-btn" aria-label="Pencil mode" title="Draw barriers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+          </svg>
+        </button>
+
+        <!-- Eraser Mode -->
+        <button id="eraserBtn" class="tool-btn" aria-label="Eraser mode" title="Erase barriers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 20H7L3 16a2 2 0 0 1 0-2.83l9.9-9.9a2 2 0 0 1 2.83 0l5 5a2 2 0 0 1 0 2.83L12 20" />
+            <path d="M6.5 11.5l6 6" />
+          </svg>
+        </button>
+
+        <!-- Brush Size +/- -->
+        <div class="size-group">
+          <button id="plusBtn" class="tool-btn size-btn" aria-label="Increase brush size" title="Increase size">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+          <span id="sizeLabel" class="size-label">5</span>
+          <button id="minusBtn" class="tool-btn size-btn" aria-label="Decrease brush size" title="Decrease size">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tilt Gravity Toggle (required for iOS Safari motion permission) -->
+        <button id="tiltBtn" class="tool-btn" aria-label="Toggle tilt gravity" title="Toggle tilt gravity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="3" width="12" height="18" rx="2.5" transform="rotate(-15 12 12)" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="color-bar" id="colorBar">
+      <button class="color-swatch selected" data-color="#ffffff" style="background:#ffffff" aria-label="White"></button>
+      <button class="color-swatch" data-color="#8e8e93" style="background:#8e8e93" aria-label="Gray"></button>
+      <button class="color-swatch" data-color="#32ade6" style="background:#32ade6" aria-label="Cyan"></button>
+      <button class="color-swatch" data-color="#ff2d55" style="background:#ff2d55" aria-label="Pink"></button>
+      <button class="color-swatch" data-color="#5856d6" style="background:#5856d6" aria-label="Indigo"></button>
+
+      <label class="picker-wrap" title="Custom color">
+        <span id="pickerInner" class="picker-inner" style="background:#ffffff"></span>
+        <input id="colorPicker" type="color" value="#ffffff" aria-label="Custom color picker" />
+      </label>
+    </div>
+  </div>
+
+  <script>
+    const { Engine, World, Bodies, Body } = Matter;
+
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    const clearBtn = document.getElementById("clearBtn");
+    const pencilBtn = document.getElementById("pencilBtn");
+    const eraserBtn = document.getElementById("eraserBtn");
+    const plusBtn = document.getElementById("plusBtn");
+    const minusBtn = document.getElementById("minusBtn");
+    const sizeLabel = document.getElementById("sizeLabel");
+    const tiltBtn = document.getElementById("tiltBtn");
+    const colorSwatches = document.querySelectorAll(".color-swatch");
+    const colorPicker = document.getElementById("colorPicker");
+    const pickerInner = document.getElementById("pickerInner");
+
+    // App State
+    let selectedColor = "#ffffff";
+    let drawingMode = "sand"; // "sand" | "pencil" | "eraser"
+    let brushSize = 5;
+    let tiltEnabled = false;
+    const MAX_PARTICLES = 1500;
+
+    // Physics Engine
+    const engine = Engine.create({
+      gravity: { x: 0, y: 1.4, scale: 0.001 }
+    });
+    const world = engine.world;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let walls = [];
+    let particles = []; // { body, color, size }
+    let barriers = [];  // { points: [{x, y}], color, width, bodies: [] }
+    let activeStroke = null;
+
+    function buildWalls() {
+      if (walls.length) World.remove(world, walls);
+      const t = 80;
+      const opts = { isStatic: true, friction: 0.4, restitution: 0.1 };
+      walls = [
+        Bodies.rectangle(width / 2, -t / 2, width + t * 2, t, opts),
+        Bodies.rectangle(width / 2, height + t / 2, width + t * 2, t, opts),
+        Bodies.rectangle(-t / 2, height / 2, t, height + t * 2, opts),
+        Bodies.rectangle(width + t / 2, height / 2, t, height + t * 2, opts)
+      ];
+      World.add(world, walls);
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildWalls();
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Geometry Helpers
+    function distToSegment(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+      let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    function pointHitsBarrier(px, py, radius) {
+      for (const b of barriers) {
+        const tol = radius + b.width / 2;
+        for (let i = 1; i < b.points.length; i++) {
+          const a = b.points[i - 1];
+          const c = b.points[i];
+          if (distToSegment(px, py, a.x, a.y, c.x, c.y) < tol) {
+            return b;
+          }
+        }
+      }
+      return null;
+    }
+
+    function spawnSand(x, y) {
+      const size = Math.max(3, brushSize);
+      if (pointHitsBarrier(x, y, size / 2)) return;
+
+      // Slight jitter so holding in one spot piles naturally
+      const jx = x + (Math.random() - 0.5) * 1.5;
+      const jy = y + (Math.random() - 0.5) * 1.5;
+
+      const body = Bodies.rectangle(jx, jy, size, size, {
+        friction: 0.25,
+        frictionAir: 0.01,
+        restitution: 0.1,
+        density: 0.002
+      });
+      World.add(world, body);
+      particles.push({ body, color: selectedColor, size });
+
+      if (particles.length > MAX_PARTICLES) {
+        const oldest = particles.shift();
+        World.remove(world, oldest.body);
+      }
+    }
+
+    function commitStroke(stroke) {
+      if (stroke.points.length < 2) return;
+      const thickness = Math.max(stroke.width, 6);
+      const segBodies = [];
+
+      for (let i = 1; i < stroke.points.length; i++) {
+        const p1 = stroke.points[i - 1];
+        const p2 = stroke.points[i];
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const len = Math.hypot(dx, dy);
+        if (len < 1) continue;
+
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2;
+        const angle = Math.atan2(dy, dx);
+
+        const seg = Bodies.rectangle(mx, my, len + thickness * 0.4, thickness, {
+          isStatic: true,
+          angle,
+          friction: 0.3,
+          restitution: 0.1
+        });
+        segBodies.push(seg);
+      }
+
+      if (segBodies.length) {
+        World.add(world, segBodies);
+        stroke.bodies = segBodies;
+        barriers.push(stroke);
+      }
+    }
+
+    function eraseAt(x, y) {
+      const hit = pointHitsBarrier(x, y, Math.max(brushSize / 2, 10));
+      if (!hit) return;
+      World.remove(world, hit.bodies);
+      barriers = barriers.filter((b) => b !== hit);
+    }
+
+    // Pointer Controls
+    let isPointerDown = false;
+    let pointerPos = { x: 0, y: 0 };
+
+    canvas.addEventListener("pointerdown", (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      isPointerDown = true;
+      pointerPos = { x: e.clientX, y: e.clientY };
+
+      if (drawingMode === "sand") {
+        spawnSand(e.clientX, e.clientY);
+      } else if (drawingMode === "pencil") {
+        activeStroke = {
+          points: [{ x: e.clientX, y: e.clientY }],
+          color: selectedColor,
+          width: Math.max(2, brushSize),
+          bodies: []
+        };
+      } else if (drawingMode === "eraser") {
+        eraseAt(e.clientX, e.clientY);
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isPointerDown) return;
+      pointerPos = { x: e.clientX, y: e.clientY };
+
+      if (drawingMode === "sand") {
+        spawnSand(e.clientX, e.clientY);
+      } else if (drawingMode === "pencil" && activeStroke) {
+        const last = activeStroke.points[activeStroke.points.length - 1];
+        if (Math.hypot(e.clientX - last.x, e.clientY - last.y) >= 6) {
+          activeStroke.points.push({ x: e.clientX, y: e.clientY });
+        }
+      } else if (drawingMode === "eraser") {
+        eraseAt(e.clientX, e.clientY);
+      }
+    });
+
+    function endPointer() {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      if (drawingMode === "pencil" && activeStroke) {
+        commitStroke(activeStroke);
+        activeStroke = null;
+      }
+    }
+
+    canvas.addEventListener("pointerup", endPointer);
+    canvas.addEventListener("pointercancel", endPointer);
+
+    // Toolbar UI Logic
+    function updateToolUI() {
+      pencilBtn.classList.toggle("active", drawingMode === "pencil");
+      eraserBtn.classList.toggle("active", drawingMode === "eraser");
+      tiltBtn.classList.toggle("active", tiltEnabled);
+      sizeLabel.textContent = brushSize;
+
+      colorSwatches.forEach((btn) => {
+        btn.classList.toggle(
+          "selected",
+          drawingMode === "sand" && btn.dataset.color.toLowerCase() === selectedColor.toLowerCase()
+        );
+      });
+      pickerInner.style.background = selectedColor;
+    }
+
+    clearBtn.addEventListener("click", () => {
+      if (particles.length > 0) {
+        World.remove(world, particles.map((p) => p.body));
+        particles = [];
+      } else if (barriers.length > 0) {
+        for (const b of barriers) World.remove(world, b.bodies);
+        barriers = [];
+      }
+    });
+
+    pencilBtn.addEventListener("click", () => {
+      drawingMode = drawingMode === "pencil" ? "sand" : "pencil";
+      updateToolUI();
+    });
+
+    eraserBtn.addEventListener("click", () => {
+      drawingMode = drawingMode === "eraser" ? "sand" : "eraser";
+      updateToolUI();
+    });
+
+    plusBtn.addEventListener("click", () => {
+      brushSize = Math.min(60, brushSize + 5);
+      updateToolUI();
+    });
+
+    minusBtn.addEventListener("click", () => {
+      brushSize = Math.max(3, brushSize - 5);
+      updateToolUI();
+    });
+
+    colorSwatches.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedColor = btn.dataset.color;
+        colorPicker.value = selectedColor;
+        drawingMode = "sand";
+        updateToolUI();
+      });
+    });
+
+    colorPicker.addEventListener("input", (e) => {
+      selectedColor = e.target.value;
+      drawingMode = "sand";
+      updateToolUI();
+    });
+
+    // Tilt Gravity (CoreMotion equivalent)
+    const isIOS =
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    function handleMotion(e) {
+      if (!tiltEnabled) return;
+      const g = e.accelerationIncludingGravity;
+      if (!g || (g.x == null && g.y == null)) return;
+
+      // Normalize to ~1.5G max in Matter.js coordinates
+      const sign = isIOS ? 1 : -1;
+      let gx = (g.x / 9.81) * sign;
+      let gy = (-g.y / 9.81) * sign;
+
+      // Handle landscape rotation if applicable
+      const angle = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+      if (angle === 90) {
+        [gx, gy] = [-gy, gx];
+      } else if (angle === -90 || angle === 270) {
+        [gx, gy] = [gy, -gx];
+      } else if (angle === 180) {
+        [gx, gy] = [-gx, -gy];
+      }
+
+      engine.gravity.x = Math.max(-2.5, Math.min(2.5, gx * 1.6));
+      engine.gravity.y = Math.max(-2.5, Math.min(2.5, gy * 1.6));
+    }
+
+    tiltBtn.addEventListener("click", async () => {
+      if (tiltEnabled) {
+        tiltEnabled = false;
+        window.removeEventListener("devicemotion", handleMotion);
+        engine.gravity.x = 0;
+        engine.gravity.y = 1.4;
+        updateToolUI();
+        return;
+      }
+
+      if (typeof DeviceMotionEvent === "undefined") {
+        alert("Motion sensors aren't available on this device.");
+        return;
+      }
+
+      if (typeof DeviceMotionEvent.requestPermission === "function") {
+        try {
+          const permission = await DeviceMotionEvent.requestPermission();
+          if (permission !== "granted") {
+            alert("Motion permission was denied.");
+            return;
+          }
+        } catch (err) {
+          alert("Could not enable tilt gravity: " + err.message);
+          return;
+        }
+      }
+
+      tiltEnabled = true;
+      window.addEventListener("devicemotion", handleMotion);
+      updateToolUI();
+    });
+
+    // Main Render & Physics Loop
+    function drawStroke(stroke) {
+      if (stroke.points.length < 2) return;
+      ctx.beginPath();
+      ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+      for (let i = 1; i < stroke.points.length; i++) {
+        ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+      }
+      ctx.strokeStyle = stroke.color;
+      ctx.lineWidth = stroke.width;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke();
+    }
+
+    let lastTime = performance.now();
+    let pourTick = 0;
+
+    function loop(now) {
+      const dt = Math.min(now - lastTime, 33.3);
+      lastTime = now;
+
+      // Continuous pour when holding finger/mouse down in sand mode
+      if (isPointerDown && drawingMode === "sand") {
+        pourTick++;
+        if (pourTick % 2 === 0) {
+          spawnSand(pointerPos.x, pointerPos.y);
+        }
+      }
+
+      Engine.update(engine, dt);
+
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, width, height);
+
+      // Draw barriers
+      for (const b of barriers) drawStroke(b);
+      if (activeStroke) drawStroke(activeStroke);
+
+      // Draw sand particles
+      for (const p of particles) {
+        const { x, y } = p.body.position;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(p.body.angle);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    updateToolUI();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
