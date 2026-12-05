@@ -61,6 +61,7 @@
     }
 
     .card {
+      position: relative;
       width: min(360px, 88vw);
       height: min(540px, 68dvh);
       aspect-ratio: 2 / 3;
@@ -69,7 +70,7 @@
       color: var(--card-text);
       border-radius: 50px;
       border: none;
-      padding: 32px 28px;
+      padding: 36px 28px 46px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -102,14 +103,35 @@
       display: none;
     }
 
+    .card-code {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(0, 0, 0, 0.34);
+      pointer-events: none;
+      display: none;
+    }
+
+    .card-code.visible {
+      display: block;
+    }
+
     .bottom-bar {
       width: 100%;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
       padding: 12px 0 6px;
     }
 
     .switch-btn {
+      position: relative;
       background: transparent;
       border: none;
       padding: 12px;
@@ -120,10 +142,13 @@
       justify-content: center;
       transition: transform 0.12s ease, color 0.18s ease;
       outline: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    .switch-btn:active {
-      transform: scale(0.9);
+    .switch-btn.pressing {
+      transform: scale(0.88);
     }
 
     .switch-btn svg {
@@ -132,7 +157,36 @@
       display: block;
     }
 
-    /* Deck Picker Sheet */
+    .mp-indicator {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #007aff;
+      display: none;
+    }
+
+    .mp-indicator.visible {
+      display: block;
+    }
+
+    .mp-hint {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--icon-color);
+      opacity: 0.4;
+      display: none;
+      user-select: none;
+    }
+
+    .mp-hint.visible {
+      display: block;
+    }
+
+    /* Shared Modal / Sheet Base */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -154,7 +208,7 @@
     .sheet {
       width: 100%;
       max-width: 460px;
-      max-height: 86dvh;
+      max-height: 88dvh;
       overflow-y: auto;
       background: var(--sheet-bg);
       color: var(--sheet-text);
@@ -212,9 +266,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 240px;
+      max-height: 210px;
       overflow-y: auto;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-align: left;
     }
 
@@ -267,6 +321,87 @@
       color: var(--sheet-muted);
       text-align: center;
       padding: 10px 8px;
+    }
+
+    /* Multiplayer Button & Panel */
+    .mp-trigger-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--sheet-border);
+      background: #111111;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .mp-trigger-btn:active {
+      transform: scale(0.985);
+    }
+
+    .mp-badge {
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .mp-badge.live {
+      background: #007aff;
+    }
+
+    .mp-desc {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--sheet-muted);
+      text-align: left;
+    }
+
+    .mp-code-display {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--sheet-surface);
+      border: 1px solid var(--sheet-border);
+      margin-bottom: 14px;
+    }
+
+    .mp-code-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sheet-muted);
+      margin-bottom: 4px;
+    }
+
+    .mp-code-value {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      font-variant-numeric: tabular-nums;
+      color: var(--sheet-text);
+    }
+
+    .mp-sync-note {
+      font-size: 0.76rem;
+      color: var(--sheet-muted);
+      margin-top: 6px;
+    }
+
+    .mp-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .custom-section {
@@ -344,6 +479,11 @@
       opacity: 0.7;
     }
 
+    .sheet-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: #000000;
       color: #ffffff;
@@ -352,6 +492,11 @@
     .btn-secondary {
       background: var(--sheet-surface);
       color: var(--sheet-text);
+    }
+
+    .btn-danger {
+      background: #ffecec;
+      color: #c92a2a;
     }
 
     .sheet-footer {
@@ -373,6 +518,210 @@
     .sheet-footer a:hover {
       text-decoration: underline;
     }
+
+    /* Collect Codes Sheet (Blind Entry) */
+    .collect-prompt {
+      background: #000000;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 300;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .code-entry-input {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      border: 1px solid var(--sheet-border);
+      border-radius: 12px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .code-entry-input:focus {
+      border-color: #007aff;
+    }
+
+    .entry-error {
+      min-height: 18px;
+      font-size: 0.8rem;
+      color: #c92a2a;
+      margin: -4px 0 8px;
+      text-align: center;
+    }
+
+    .blind-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      min-height: 36px;
+      margin-bottom: 16px;
+    }
+
+    .blind-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 6px 12px;
+      border-radius: 999px;
+      background: var(--sheet-surface);
+      border: 1px solid var(--sheet-border);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--sheet-text);
+    }
+
+    .blind-chip button {
+      border: none;
+      background: transparent;
+      color: var(--sheet-muted);
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+
+    .blind-empty {
+      font-size: 0.84rem;
+      color: var(--sheet-muted);
+      align-self: center;
+    }
+
+    /* Full-Screen Judging View */
+    .judge-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #121214;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: max(20px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .judge-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .judge-stack {
+      width: min(400px, 100%);
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .judge-black-card {
+      flex: 0.85;
+      min-height: 0;
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 36px;
+      padding: 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .judge-white-card {
+      position: relative;
+      flex: 1.15;
+      min-height: 0;
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      border-radius: 36px;
+      padding: 28px 24px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.1s ease;
+      outline: none;
+    }
+
+    .judge-white-card:active {
+      transform: scale(0.98);
+    }
+
+    .judge-text {
+      font-size: clamp(1.35rem, 5.2vw, 1.95rem);
+      font-weight: 200;
+      line-height: 1.28;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .judge-text::-webkit-scrollbar {
+      display: none;
+    }
+
+    .judge-counter {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: rgba(0, 0, 0, 0.42);
+      pointer-events: none;
+    }
+
+    .judge-controls {
+      width: min(400px, 100%);
+      display: flex;
+      gap: 10px;
+    }
+
+    .judge-btn {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .judge-btn:active {
+      opacity: 0.7;
+    }
+
+    .judge-btn.primary {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -384,6 +733,1162 @@
       class="card"
       role="button"
       tabindex="0"
-      aria-label="Draw card. Hold for 1 second to choose or import a deck."
+      aria-label="Draw card. Hold for 1 second to choose a deck or multiplayer."
     >
-      <div id="cardText" class="card-text
+      <div id="cardText" class="card-text">Tap to play with default set. Hold to choose a deck.</div>
+      <div id="cardCode" class="card-code" aria-label="White card code"></div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="bottom-bar">
+      <button id="switchBtn" class="switch-btn" aria-label="Tap to switch deck. Hold to enter player codes in multiplayer." title="Switch deck (hold in multiplayer to judge)">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="18" width="32" height="22" rx="5" />
+          <path d="M13 12.5H35" />
+          <path d="M17 7.5H31" />
+        </svg>
+        <span id="mpIndicator" class="mp-indicator" aria-hidden="true"></span>
+      </button>
+      <div id="mpHint" class="mp-hint"></div>
+    </div>
+  </main>
+
+  <!-- Main Hold Menu (Deck Selector + Multiplayer Entry) -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-header">
+        <h2 id="sheetTitle">Choose a Deck</h2>
+        <button id="cancelBtn" class="close-btn" type="button">Done</button>
+      </div>
+
+      <div id="deckList" class="deck-list" role="listbox" aria-label="Available decks"></div>
+
+      <button id="openMpBtn" class="mp-trigger-btn" type="button">
+        <span>Multiplayer (Experimental)</span>
+        <span id="mpTriggerBadge" class="mp-badge">Off</span>
+      </button>
+
+      <details class="custom-section">
+        <summary>Import from URL or file</summary>
+        <div class="custom-body">
+          <input
+            id="deckUrlInput"
+            class="url-input"
+            type="url"
+            placeholder="https://raw.githubusercontent.com/.../deck.deck"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+          <div class="custom-actions">
+            <button id="loadDeckBtn" class="sheet-btn btn-primary" type="button">Load URL</button>
+            <button id="uploadFileBtn" class="sheet-btn btn-secondary" type="button">Upload .deck</button>
+          </div>
+          <input id="fileInput" type="file" accept=".deck,.txt,.js" hidden />
+        </div>
+      </details>
+
+      <div class="sheet-footer">
+        <span id="deckCountNote"></span>
+        <span>
+          <a href="https://github.com/Nawrashawari/Decks/blob/main/README.md" target="_blank" rel="noopener noreferrer">Deck Guide</a>
+          ·
+          <a href="/">Wujudi</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multiplayer Setup Sheet -->
+  <div id="mpBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mpSheetTitle">
+      <div class="sheet-header">
+        <h2 id="mpSheetTitle">Multiplayer (Experimental)</h2>
+        <button id="mpCloseBtn" class="close-btn" type="button">Done</button>
+      </div>
+
+      <p class="mp-desc">
+        Share a session code with everyone on the same deck. Each white card gets a matching number at the bottom. The black card holder holds the bottom stack button to collect codes blindly and judge.
+      </p>
+
+      <div id="mpActiveBox" class="mp-code-display" style="display: none;">
+        <div class="mp-code-label">Active Session Code</div>
+        <div id="mpCodeValue" class="mp-code-value"></div>
+        <div id="mpSyncNote" class="mp-sync-note"></div>
+      </div>
+
+      <div class="mp-row">
+        <input
+          id="mpCodeInput"
+          class="url-input"
+          type="text"
+          inputmode="numeric"
+          placeholder="Enter host code (e.g. 4829)"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
+        <button id="mpJoinBtn" class="sheet-btn btn-primary" type="button" style="flex: 0 0 auto; padding: 11px 18px;">Join</button>
+      </div>
+
+      <div class="mp-row">
+        <button id="mpHostBtn" class="sheet-btn btn-secondary" type="button">Generate Host Code</button>
+        <button id="mpCopyLinkBtn" class="sheet-btn btn-secondary" type="button" style="display: none;">Copy Invite Link</button>
+      </div>
+
+      <button id="mpLeaveBtn" class="sheet-btn btn-danger" type="button" style="width: 100%; display: none;">Leave Multiplayer</button>
+    </div>
+  </div>
+
+  <!-- Collect White Card Codes Sheet (Blind Entry) -->
+  <div id="collectBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="collectTitle">
+      <div class="sheet-header">
+        <h2 id="collectTitle">Collect Player Codes</h2>
+        <button id="collectCancelBtn" class="close-btn" type="button">Cancel</button>
+      </div>
+
+      <div id="collectPrompt" class="collect-prompt"></div>
+
+      <div class="mp-row">
+        <input
+          id="playerCodeInput"
+          class="code-entry-input"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          placeholder="Card #"
+          autocomplete="off"
+        />
+        <button id="addCodeBtn" class="sheet-btn btn-secondary" type="button" style="flex: 0 0 auto; padding: 11px 18px;">Add</button>
+      </div>
+
+      <div id="collectError" class="entry-error" role="alert"></div>
+
+      <div id="blindChips" class="blind-chips"></div>
+
+      <button id="collectDoneBtn" class="sheet-btn btn-primary" type="button" style="width: 100%;" disabled>
+        Done — Reveal Shuffled Cards
+      </button>
+    </div>
+  </div>
+
+  <!-- Judging Overlay (Black Card + One White Card at a Time) -->
+  <div id="judgeOverlay" class="judge-overlay" aria-hidden="true">
+    <div class="judge-stack">
+      <div class="judge-black-card">
+        <div id="judgeBlackText" class="judge-text"></div>
+      </div>
+
+      <div id="judgeWhiteCard" class="judge-white-card" role="button" tabindex="0" aria-label="Tap to view next white card">
+        <div id="judgeWhiteText" class="judge-text"></div>
+        <div id="judgeCounter" class="judge-counter"></div>
+      </div>
+    </div>
+
+    <div class="judge-controls">
+      <button id="judgeCloseBtn" class="judge-btn" type="button">Back</button>
+      <button id="judgeNextRoundBtn" class="judge-btn primary" type="button">Next Black Card</button>
+    </div>
+  </div>
+
+  <script>
+    // Optional fallback if /taps/decks.json isn't available:
+    const GITHUB_REPO = "Nawrashawari/Nawrashawari.github.io";
+    const DECKS_FOLDER = "taps/decks";
+
+    const defaultWhiteCards = [
+      "A surprise party for one.",
+      "A burrito the size of a baby.",
+      "The last slice of pizza.",
+      "Elon Musk’s Twitter feed.",
+      "Using a toaster in the bath.",
+      "Overpriced avocado toast.",
+      "A highly questionable life choice.",
+      "A failed TikTok dance challenge.",
+      "Watching reality TV for the plot.",
+      "Texting your ex at 3am.",
+      "Drinking wine straight from the bottle.",
+      "A FaceTime call with no warning.",
+      "Duct taping your life together.",
+      "A Zoom meeting with no pants.",
+      "Eating cereal with a fork.",
+      "Arguing with strangers on the internet.",
+      "Forgetting why you walked into the room.",
+      "Liking your own Instagram post.",
+      "Trying to explain NFTs to your grandma.",
+      "A coffee addiction that’s getting out of hand.",
+      "Netflix, but not chilling.",
+      "Wearing sunglasses indoors.",
+      "Calling your pet your best friend.",
+      "Ghosting someone in real life.",
+      "Blaming your problems on Mercury retrograde.",
+      "Running out of toilet paper at the worst moment.",
+      "A group text that never ends.",
+      "Opening 37 browser tabs and not closing them.",
+      "Making plans you know you’ll cancel.",
+      "Trying to do yoga with zero flexibility.",
+      "Binge-watching shows until 4am.",
+      "Pretending to be on mute during a Zoom call.",
+      "Quoting memes as if they're real advice.",
+      "Sending a risky text and immediately regretting it.",
+      "Eating chips with chopsticks to avoid greasy fingers.",
+      "Being fashionably late to your own event.",
+      "Scrolling through Instagram instead of sleeping.",
+      "Spilling hot coffee on your lap during a work call.",
+      "Convincing yourself you're ‘adulting’ because you did laundry.",
+      "A year’s worth of bad decisions.",
+      "Pretending to understand cryptocurrency.",
+      "Accidentally liking a 4-year-old Instagram photo.",
+      "Taking a selfie with your pet, but they won’t cooperate.",
+      "An emergency stash of candy.",
+      "Having 25 alarms set but still oversleeping.",
+      "Watching cooking shows but never cooking anything.",
+      "Unsubscribing from emails you never signed up for.",
+      "Doing absolutely nothing, and loving it.",
+      "Singing in the shower like you're on stage.",
+      "Hitting snooze for the 5th time.",
+      "Your phone dying at 1% battery.",
+      "Making a Pinterest board you'll never use."
+    ];
+
+    const defaultBlackCards = [
+      "_ + _ = The story of my life.",
+      "In 2022, the internet broke because of _.",
+      "You know you're really stressed when you start _.",
+      "If 2021 taught us anything, it’s _.",
+      "Next on my bucket list: _ while _.",
+      "I never expected _ to be the solution to all my problems.",
+      "The secret to happiness? It’s _.",
+      "The best excuse for being late is _.",
+      "_ is the key to a long and healthy life.",
+      "The world would be a better place if we all embraced _.",
+      "The internet is obsessed with _ this week.",
+      "_ is the new yoga.",
+      "When life gives you _, make _.",
+      "My therapist says I need more _ in my life.",
+      "Don’t talk to me before I’ve had my _.",
+      "The weirdest thing I’ve ever done is _.",
+      "The biggest scandal of the decade was _.",
+      "_ is my guilty pleasure, no shame.",
+      "I just can't handle _ on Mondays.",
+      "Step one: _. Step two: _. Step three: profit.",
+      "_ is the reason I can't sleep at night.",
+      "I'm officially too old for _.",
+      "The best party trick is _.",
+      "Surprisingly, _ is a lot harder than it looks.",
+      "My family doesn’t talk about the time _ happened.",
+      "_ is definitely not allowed in public spaces.",
+      "The secret ingredient to any great recipe is _.",
+      "_ is how I met your mother.",
+      "My most embarrassing moment involves _.",
+      "The worst advice I ever got: _.",
+      "The thing no one prepares you for in adulthood is _.",
+      "They say _ is the root of all evil.",
+      "I’m totally addicted to _ and I’m not even sorry.",
+      "My most irrational fear? _.",
+      "If _ were a crime, I’d be serving life in prison.",
+      "My midlife crisis will definitely involve _.",
+      "_ is how I imagine my retirement going.",
+      "_ is the plot twist I didn’t see coming.",
+      "_ was the weirdest trend of the decade.",
+      "_ is my plan B for when everything else fails.",
+      "The worst thing about working from home is _.",
+      "If I had a million dollars, I’d spend it on _.",
+      "You’ll never guess what _ was trending on Twitter this week.",
+      "The only thing standing between me and success is _.",
+      "_ is the best way to make friends in 2024.",
+      "No one ever talks about how hard _ is."
+    ];
+
+    // Core Deck State
+    let currentDeck = "black";
+    let whiteCardResponses = [];
+    let blackCardResponses = [];
+    let whiteQueue = []; // stores integer indices into whiteCardResponses
+    let blackQueue = []; // stores integer indices into blackCardResponses
+    let lastDrawnIndex = { white: null, black: null };
+    let showingCard = false; // true once an actual card (not a status message) is displayed
+    let activeDeckId = "default";
+    let activeDeckName = "Default Set";
+    let availableDecks = [];
+    let decksLoaded = false;
+    let decksLoading = false;
+
+    // Multiplayer State (Seeded Card Numbering)
+    let sessionCode = null;
+    let whiteIndexToCode = null; // Int32Array: card index -> unique code (1..N)
+    let codeToWhiteIndex = null; // Int32Array: code (1..N) -> card index
+    let collectedCodes = [];     // blind entries before Done
+    let judgingCards = [];       // shuffled white card strings during judging
+    let judgingIndex = 0;
+
+    // DOM Elements
+    const cardEl = document.getElementById("card");
+    const cardTextEl = document.getElementById("cardText");
+    const cardCodeEl = document.getElementById("cardCode");
+    const switchBtn = document.getElementById("switchBtn");
+    const mpIndicator = document.getElementById("mpIndicator");
+    const mpHint = document.getElementById("mpHint");
+    const themeColorMeta = document.getElementById("themeColorMeta");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const deckListEl = document.getElementById("deckList");
+    const openMpBtn = document.getElementById("openMpBtn");
+    const mpTriggerBadge = document.getElementById("mpTriggerBadge");
+    const deckUrlInput = document.getElementById("deckUrlInput");
+    const loadDeckBtn = document.getElementById("loadDeckBtn");
+    const uploadFileBtn = document.getElementById("uploadFileBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const fileInput = document.getElementById("fileInput");
+    const deckCountNote = document.getElementById("deckCountNote");
+
+    const mpBackdrop = document.getElementById("mpBackdrop");
+    const mpCloseBtn = document.getElementById("mpCloseBtn");
+    const mpActiveBox = document.getElementById("mpActiveBox");
+    const mpCodeValue = document.getElementById("mpCodeValue");
+    const mpSyncNote = document.getElementById("mpSyncNote");
+    const mpCodeInput = document.getElementById("mpCodeInput");
+    const mpJoinBtn = document.getElementById("mpJoinBtn");
+    const mpHostBtn = document.getElementById("mpHostBtn");
+    const mpCopyLinkBtn = document.getElementById("mpCopyLinkBtn");
+    const mpLeaveBtn = document.getElementById("mpLeaveBtn");
+
+    const collectBackdrop = document.getElementById("collectBackdrop");
+    const collectCancelBtn = document.getElementById("collectCancelBtn");
+    const collectPrompt = document.getElementById("collectPrompt");
+    const playerCodeInput = document.getElementById("playerCodeInput");
+    const addCodeBtn = document.getElementById("addCodeBtn");
+    const collectError = document.getElementById("collectError");
+    const blindChips = document.getElementById("blindChips");
+    const collectDoneBtn = document.getElementById("collectDoneBtn");
+
+    const judgeOverlay = document.getElementById("judgeOverlay");
+    const judgeBlackText = document.getElementById("judgeBlackText");
+    const judgeWhiteCard = document.getElementById("judgeWhiteCard");
+    const judgeWhiteText = document.getElementById("judgeWhiteText");
+    const judgeCounter = document.getElementById("judgeCounter");
+    const judgeCloseBtn = document.getElementById("judgeCloseBtn");
+    const judgeNextRoundBtn = document.getElementById("judgeNextRoundBtn");
+
+    function haptic() {
+      if (navigator.vibrate) navigator.vibrate(20);
+    }
+
+    function formatDeckName(rawName) {
+      return rawName
+        .replace(/\.deck$/i, "")
+        .replace(/[_-]+/g, " ")
+        .trim();
+    }
+
+    // Deterministic FNV-1a 32-bit string hash + Mulberry32 PRNG
+    function hashStringToUint32(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(a ^ (a >>> 15), a | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function normalizeSessionCode(raw) {
+      return (raw || "").trim().toUpperCase().replace(/\s+/g, "");
+    }
+
+    function rebuildMultiplayerMapping() {
+      const n = whiteCardResponses.length;
+      if (!sessionCode || n === 0) {
+        whiteIndexToCode = null;
+        codeToWhiteIndex = null;
+        updateCardCodeDisplay();
+        return;
+      }
+
+      const seed = hashStringToUint32(`eviltaps:${sessionCode}`);
+      const rng = mulberry32(seed);
+
+      // Seeded Fisher-Yates permutation of 1..N
+      const codes = new Int32Array(n);
+      for (let i = 0; i < n; i++) codes[i] = i + 1;
+
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = codes[i];
+        codes[i] = codes[j];
+        codes[j] = tmp;
+      }
+
+      const reverse = new Int32Array(n + 1);
+      for (let i = 0; i < n; i++) {
+        reverse[codes[i]] = i;
+      }
+
+      whiteIndexToCode = codes;
+      codeToWhiteIndex = reverse;
+      updateCardCodeDisplay();
+    }
+
+    function updateCardCodeDisplay() {
+      const showCode =
+        Boolean(sessionCode) &&
+        currentDeck === "white" &&
+        showingCard &&
+        lastDrawnIndex.white !== null &&
+        whiteIndexToCode !== null;
+
+      if (showCode) {
+        cardCodeEl.textContent = `#${whiteIndexToCode[lastDrawnIndex.white]}`;
+        cardCodeEl.classList.add("visible");
+      } else {
+        cardCodeEl.textContent = "";
+        cardCodeEl.classList.remove("visible");
+      }
+    }
+
+    function updateMultiplayerUI() {
+      const active = Boolean(sessionCode);
+      mpIndicator.classList.toggle("visible", active);
+      mpHint.classList.toggle("visible", active);
+      mpHint.textContent = active ? `Session ${sessionCode} · hold stack to judge` : "";
+
+      mpTriggerBadge.textContent = active ? `Code ${sessionCode}` : "Off";
+      mpTriggerBadge.classList.toggle("live", active);
+
+      mpActiveBox.style.display = active ? "block" : "none";
+      mpCopyLinkBtn.style.display = active ? "block" : "none";
+      mpLeaveBtn.style.display = active ? "block" : "none";
+
+      if (active) {
+        mpCodeValue.textContent = sessionCode;
+        mpSyncNote.textContent = `Deck: ${activeDeckName} (${whiteCardResponses.length.toLocaleString()} white cards)`;
+      }
+
+      updateCardCodeDisplay();
+    }
+
+    function setSessionCode(rawCode) {
+      const clean = normalizeSessionCode(rawCode);
+      sessionCode = clean || null;
+      rebuildMultiplayerMapping();
+      updateMultiplayerUI();
+    }
+
+    function generateHostCode() {
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      mpCodeInput.value = code;
+      setSessionCode(code);
+      haptic();
+    }
+
+    // Deduplication & Unseeded Local Draw Queue
+    function dedupeCards(cards) {
+      const seen = new Set();
+      const unique = [];
+      for (const card of cards) {
+        const key = card.toLowerCase().replace(/\s+/g, " ").trim();
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          unique.push(card);
+        }
+      }
+      return unique;
+    }
+
+    function makeShuffledIndices(length, avoidLastIndex) {
+      const arr = new Array(length);
+      for (let i = 0; i < length; i++) arr[i] = i;
+      for (let i = length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      if (length > 1 && avoidLastIndex !== null && arr[length - 1] === avoidLastIndex) {
+        [arr[0], arr[length - 1]] = [arr[length - 1], arr[0]];
+      }
+      return arr;
+    }
+
+    function shuffleArray(array) {
+      const copy = array.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function setActiveCards(whiteCards, blackCards, deckName) {
+      whiteCardResponses = dedupeCards(whiteCards);
+      blackCardResponses = dedupeCards(blackCards);
+      whiteQueue = makeShuffledIndices(whiteCardResponses.length, null);
+      blackQueue = makeShuffledIndices(blackCardResponses.length, null);
+      lastDrawnIndex.white = null;
+      lastDrawnIndex.black = null;
+      showingCard = false;
+      if (deckName) activeDeckName = deckName;
+      rebuildMultiplayerMapping();
+      updateMultiplayerUI();
+    }
+
+    function drawNextIndex(deck) {
+      const pool = deck === "white" ? whiteCardResponses : blackCardResponses;
+      if (!pool.length) return null;
+
+      let queue = deck === "white" ? whiteQueue : blackQueue;
+      if (!queue.length) {
+        queue = makeShuffledIndices(pool.length, lastDrawnIndex[deck]);
+        if (deck === "white") whiteQueue = queue;
+        else blackQueue = queue;
+      }
+
+      const idx = queue.pop();
+      lastDrawnIndex[deck] = idx;
+      return idx;
+    }
+
+    function updateTheme() {
+      const isWhite = currentDeck === "white";
+      document.body.classList.toggle("white-deck", isWhite);
+      themeColorMeta.setAttribute("content", isWhite ? "#000000" : "#ffffff");
+    }
+
+    function drawCard() {
+      const idx = drawNextIndex(currentDeck);
+      if (idx === null) {
+        showingCard = false;
+        cardTextEl.textContent = "No cards available";
+      } else {
+        showingCard = true;
+        const pool = currentDeck === "white" ? whiteCardResponses : blackCardResponses;
+        cardTextEl.textContent = pool[idx];
+      }
+      updateCardCodeDisplay();
+      haptic();
+    }
+
+    function toggleDeck() {
+      currentDeck = currentDeck === "white" ? "black" : "white";
+      updateTheme();
+      drawCard();
+    }
+
+    function updateDeckMeta() {
+      deckCountNote.textContent =
+        `${blackCardResponses.length.toLocaleString()} black · ${whiteCardResponses.length.toLocaleString()} white`;
+    }
+
+    // Quote-aware parser: handles [brackets], commas, and escaped quotes inside card text
+    function extractCards(content, keyword) {
+      const startRegex = new RegExp("\\b" + keyword + "\\s*=\\s*\\[");
+      const match = startRegex.exec(content);
+      if (!match) return null;
+
+      const cards = [];
+      let i = match.index + match[0].length;
+      const len = content.length;
+
+      while (i < len) {
+        const ch = content[i];
+
+        if (ch === "]") break;
+
+        if (ch === '"' || ch === "'") {
+          const quote = ch;
+          i++;
+          let str = "";
+          while (i < len) {
+            const c = content[i];
+            if (c === "\\" && i + 1 < len) {
+              const next = content[i + 1];
+              if (next === "n") str += "\n";
+              else if (next === "t") str += "\t";
+              else str += next;
+              i += 2;
+            } else if (c === quote) {
+              i++;
+              break;
+            } else {
+              str += c;
+              i++;
+            }
+          }
+          const cleaned = str.trim();
+          if (cleaned) cards.push(cleaned);
+        } else {
+          i++;
+        }
+      }
+
+      return cards.length ? cards : null;
+    }
+
+    function parseAndApplyDeck(fileContents, deckId, displayName) {
+      const newWhite = extractCards(fileContents, "whiteCardResponses");
+      const newBlack = extractCards(fileContents, "blackCardResponses");
+
+      if (!newWhite || !newBlack) {
+        alert("Invalid deck format. Make sure the file defines whiteCardResponses and blackCardResponses arrays.");
+        return false;
+      }
+
+      activeDeckId = deckId;
+      setActiveCards(newWhite, newBlack, displayName);
+      cardTextEl.textContent = `${displayName} loaded! Tap to draw.`;
+      haptic();
+      updateDeckMeta();
+      renderDeckList();
+      closeSheet();
+      return true;
+    }
+
+    async function fetchDeck(urlString, deckId = "custom", displayName = "Custom deck") {
+      const trimmed = (urlString || "").trim();
+      if (!trimmed) {
+        alert("Invalid URL.");
+        return;
+      }
+
+      let resolvedUrl;
+      try {
+        resolvedUrl = new URL(trimmed, window.location.href).toString();
+      } catch {
+        alert("Invalid URL.");
+        return;
+      }
+
+      loadDeckBtn.disabled = true;
+      loadDeckBtn.textContent = "Loading...";
+
+      try {
+        const res = await fetch(resolvedUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        parseAndApplyDeck(text, deckId, displayName);
+      } catch (err) {
+        alert(`Failed to load deck: ${err.message}`);
+      } finally {
+        loadDeckBtn.disabled = false;
+        loadDeckBtn.textContent = "Load URL";
+      }
+    }
+
+    async function discoverDecks() {
+      if (decksLoaded || decksLoading) return availableDecks;
+      decksLoading = true;
+      renderDeckList();
+
+      let list = null;
+
+      try {
+        const res = await fetch("/taps/decks.json", { cache: "no-cache" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            list = data.map((d) => ({
+              id: `folder:${d.file}`,
+              name: formatDeckName(d.name || d.file),
+              file: d.file,
+              url: encodeURI(d.url)
+            }));
+          }
+        }
+      } catch {
+        // Fall through to GitHub API fallback
+      }
+
+      if (list === null && GITHUB_REPO) {
+        try {
+          const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${DECKS_FOLDER}`;
+          const res = await fetch(apiUrl);
+          if (res.ok) {
+            const items = await res.json();
+            if (Array.isArray(items)) {
+              list = items
+                .filter((item) => item.type === "file" && item.name.toLowerCase().endsWith(".deck"))
+                .map((item) => ({
+                  id: `folder:${item.name}`,
+                  name: formatDeckName(item.name),
+                  file: item.name,
+                  url: `/taps/decks/${encodeURIComponent(item.name)}`
+                }));
+            }
+          }
+        } catch {
+          list = [];
+        }
+      }
+
+      availableDecks = (list || []).sort((a, b) => a.name.localeCompare(b.name));
+      decksLoaded = true;
+      decksLoading = false;
+      renderDeckList();
+      return availableDecks;
+    }
+
+    function renderDeckList() {
+      deckListEl.innerHTML = "";
+
+      const defaultBtn = document.createElement("button");
+      defaultBtn.type = "button";
+      defaultBtn.className = `deck-item${activeDeckId === "default" ? " active" : ""}`;
+      defaultBtn.innerHTML = `
+        <span>Default Set</span>
+        <span class="deck-item-meta">${activeDeckId === "default" ? "Active" : "Built-in"}</span>
+      `;
+      defaultBtn.addEventListener("click", () => {
+        activeDeckId = "default";
+        setActiveCards(defaultWhiteCards, defaultBlackCards, "Default Set");
+        cardTextEl.textContent = "Default set loaded! Tap to draw.";
+        haptic();
+        updateDeckMeta();
+        renderDeckList();
+        closeSheet();
+      });
+      deckListEl.appendChild(defaultBtn);
+
+      if (decksLoading) {
+        const status = document.createElement("div");
+        status.className = "deck-list-status";
+        status.textContent = "Loading decks...";
+        deckListEl.appendChild(status);
+        return;
+      }
+
+      if (!availableDecks.length) {
+        const status = document.createElement("div");
+        status.className = "deck-list-status";
+        status.textContent = "No .deck files found in /taps/decks/ yet.";
+        deckListEl.appendChild(status);
+        return;
+      }
+
+      for (const deck of availableDecks) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = activeDeckId === deck.id;
+        btn.className = `deck-item${isActive ? " active" : ""}`;
+        btn.innerHTML = `
+          <span></span>
+          <span class="deck-item-meta">${isActive ? "Active" : ".deck"}</span>
+        `;
+        btn.firstElementChild.textContent = deck.name;
+
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          btn.lastElementChild.textContent = "Loading...";
+          await fetchDeck(deck.url, deck.id, deck.name);
+          btn.disabled = false;
+          renderDeckList();
+        });
+
+        deckListEl.appendChild(btn);
+      }
+    }
+
+    // Modal Open / Close Helpers
+    function openSheet() {
+      updateDeckMeta();
+      updateMultiplayerUI();
+      discoverDecks();
+      renderDeckList();
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSheet() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function openMpSheet() {
+      closeSheet();
+      updateMultiplayerUI();
+      mpCodeInput.value = sessionCode || "";
+      mpBackdrop.classList.add("open");
+      mpBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeMpSheet() {
+      mpBackdrop.classList.remove("open");
+      mpBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    // Blind Code Collection Flow
+    function renderBlindChips() {
+      blindChips.innerHTML = "";
+      if (!collectedCodes.length) {
+        const empty = document.createElement("span");
+        empty.className = "blind-empty";
+        empty.textContent = "Enter each player's white card number one by one.";
+        blindChips.appendChild(empty);
+        collectDoneBtn.disabled = true;
+        return;
+      }
+
+      collectedCodes.forEach((_, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "blind-chip";
+        chip.innerHTML = `<span>Card ${idx + 1}</span><button type="button" aria-label="Remove card ${idx + 1}">×</button>`;
+        chip.querySelector("button").addEventListener("click", () => {
+          collectedCodes.splice(idx, 1);
+          renderBlindChips();
+        });
+        blindChips.appendChild(chip);
+      });
+      collectDoneBtn.disabled = false;
+    }
+
+    function openCollectSheet() {
+      if (!sessionCode) {
+        openMpSheet();
+        return;
+      }
+
+      // Ensure there is an active black card for this round
+      if (lastDrawnIndex.black === null) {
+        const idx = drawNextIndex("black");
+        if (idx !== null && currentDeck === "black") {
+          showingCard = true;
+          cardTextEl.textContent = blackCardResponses[idx];
+        }
+      }
+
+      const activeBlack =
+        lastDrawnIndex.black !== null ? blackCardResponses[lastDrawnIndex.black] : "No black card loaded";
+      collectPrompt.textContent = activeBlack;
+      collectedCodes = [];
+      playerCodeInput.value = "";
+      collectError.textContent = "";
+      renderBlindChips();
+
+      collectBackdrop.classList.add("open");
+      collectBackdrop.setAttribute("aria-hidden", "false");
+      setTimeout(() => playerCodeInput.focus(), 180);
+    }
+
+    function closeCollectSheet() {
+      collectBackdrop.classList.remove("open");
+      collectBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function tryAddPlayerCode() {
+      const raw = playerCodeInput.value.replace(/[^0-9]/g, "");
+      if (!raw) return false;
+
+      const num = parseInt(raw, 10);
+      const max = whiteCardResponses.length;
+      if (!Number.isInteger(num) || num < 1 || num > max) {
+        collectError.textContent = `Enter a valid number from 1 to ${max.toLocaleString()}.`;
+        return false;
+      }
+
+      if (collectedCodes.includes(num)) {
+        collectError.textContent = "That card number is already in this round.";
+        return false;
+      }
+
+      collectedCodes.push(num);
+      playerCodeInput.value = "";
+      collectError.textContent = "";
+      haptic();
+      renderBlindChips();
+      playerCodeInput.focus();
+      return true;
+    }
+
+    function startJudging() {
+      // If a number is sitting in the input box, add it automatically before revealing
+      if (playerCodeInput.value.trim()) {
+        if (!tryAddPlayerCode()) return;
+      }
+
+      if (!collectedCodes.length || !codeToWhiteIndex) return;
+
+      const resolved = collectedCodes.map((code) => whiteCardResponses[codeToWhiteIndex[code]]);
+      judgingCards = shuffleArray(resolved);
+      judgingIndex = 0;
+
+      const activeBlack =
+        lastDrawnIndex.black !== null ? blackCardResponses[lastDrawnIndex.black] : "";
+      judgeBlackText.textContent = activeBlack;
+      renderJudgeWhite();
+
+      closeCollectSheet();
+      judgeOverlay.classList.add("open");
+      judgeOverlay.setAttribute("aria-hidden", "false");
+      haptic();
+    }
+
+    function renderJudgeWhite() {
+      if (!judgingCards.length) return;
+      judgeWhiteText.textContent = judgingCards[judgingIndex];
+      judgeCounter.textContent = `${judgingIndex + 1} / ${judgingCards.length} · tap for next`;
+    }
+
+    function nextJudgeWhite() {
+      if (!judgingCards.length) return;
+      judgingIndex = (judgingIndex + 1) % judgingCards.length;
+      renderJudgeWhite();
+      haptic();
+    }
+
+    function closeJudgeOverlay(drawNewBlack) {
+      judgeOverlay.classList.remove("open");
+      judgeOverlay.setAttribute("aria-hidden", "true");
+      if (drawNewBlack) {
+        currentDeck = "black";
+        updateTheme();
+        drawCard();
+      }
+    }
+
+    // Main Card: Tap to draw, Hold (1s) for deck/multiplayer menu
+    let cardPressTimer = null;
+    let cardLongPressed = false;
+    let cardPointerActive = false;
+
+    cardEl.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    cardEl.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      cardPointerActive = true;
+      cardLongPressed = false;
+      cardEl.classList.add("pressing");
+
+      cardPressTimer = setTimeout(() => {
+        cardLongPressed = true;
+        cardPointerActive = false;
+        cardEl.classList.remove("pressing");
+        haptic();
+        openSheet();
+      }, 1000);
+    });
+
+    function cancelCardPress(shouldDraw) {
+      if (cardPressTimer) {
+        clearTimeout(cardPressTimer);
+        cardPressTimer = null;
+      }
+      cardEl.classList.remove("pressing");
+      if (cardPointerActive && shouldDraw && !cardLongPressed) {
+        drawCard();
+      }
+      cardPointerActive = false;
+    }
+
+    cardEl.addEventListener("pointerup", () => cancelCardPress(true));
+    cardEl.addEventListener("pointercancel", () => cancelCardPress(false));
+    cardEl.addEventListener("pointerleave", () => cancelCardPress(false));
+
+    // Bottom Switch Button: Tap to flip color, Hold (0.65s) in multiplayer to collect codes
+    let switchPressTimer = null;
+    let switchLongPressed = false;
+    let switchPointerActive = false;
+
+    switchBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    switchBtn.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      switchPointerActive = true;
+      switchLongPressed = false;
+      switchBtn.classList.add("pressing");
+
+      if (sessionCode) {
+        switchPressTimer = setTimeout(() => {
+          switchLongPressed = true;
+          switchPointerActive = false;
+          switchBtn.classList.remove("pressing");
+          haptic();
+          openCollectSheet();
+        }, 650);
+      }
+    });
+
+    function cancelSwitchPress(shouldToggle) {
+      if (switchPressTimer) {
+        clearTimeout(switchPressTimer);
+        switchPressTimer = null;
+      }
+      switchBtn.classList.remove("pressing");
+      if (switchPointerActive && shouldToggle && !switchLongPressed) {
+        toggleDeck();
+      }
+      switchPointerActive = false;
+    }
+
+    switchBtn.addEventListener("pointerup", () => cancelSwitchPress(true));
+    switchBtn.addEventListener("pointercancel", () => cancelSwitchPress(false));
+    switchBtn.addEventListener("pointerleave", () => cancelSwitchPress(false));
+
+    // Deck Sheet Events
+    openMpBtn.addEventListener("click", openMpSheet);
+    loadDeckBtn.addEventListener("click", () => fetchDeck(deckUrlInput.value, "custom-url", "Custom deck"));
+    uploadFileBtn.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => parseAndApplyDeck(reader.result, `file:${file.name}`, formatDeckName(file.name));
+      reader.onerror = () => alert("Failed to read deck file.");
+      reader.readAsText(file);
+      fileInput.value = "";
+    });
+
+    cancelBtn.addEventListener("click", closeSheet);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeSheet();
+    });
+    deckUrlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") fetchDeck(deckUrlInput.value, "custom-url", "Custom deck");
+    });
+
+    // Multiplayer Sheet Events
+    mpCloseBtn.addEventListener("click", closeMpSheet);
+    mpBackdrop.addEventListener("click", (e) => {
+      if (e.target === mpBackdrop) closeMpSheet();
+    });
+
+    mpHostBtn.addEventListener("click", generateHostCode);
+    mpJoinBtn.addEventListener("click", () => {
+      const code = normalizeSessionCode(mpCodeInput.value);
+      if (!code) {
+        alert("Enter a session code or generate one.");
+        return;
+      }
+      setSessionCode(code);
+      haptic();
+      closeMpSheet();
+    });
+
+    mpCodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") mpJoinBtn.click();
+    });
+
+    mpCopyLinkBtn.addEventListener("click", async () => {
+      if (!sessionCode) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set("code", sessionCode);
+      if (activeDeckId.startsWith("folder:")) {
+        url.searchParams.set("deck", activeDeckId.replace(/^folder:/, "").replace(/\.deck$/i, ""));
+      }
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        mpCopyLinkBtn.textContent = "Link Copied!";
+        setTimeout(() => (mpCopyLinkBtn.textContent = "Copy Invite Link"), 1800);
+      } catch {
+        prompt("Copy invite link:", url.toString());
+      }
+    });
+
+    mpLeaveBtn.addEventListener("click", () => {
+      setSessionCode(null);
+      mpCodeInput.value = "";
+      haptic();
+      closeMpSheet();
+    });
+
+    // Collect Sheet Events
+    collectCancelBtn.addEventListener("click", closeCollectSheet);
+    collectBackdrop.addEventListener("click", (e) => {
+      if (e.target === collectBackdrop) closeCollectSheet();
+    });
+    addCodeBtn.addEventListener("click", tryAddPlayerCode);
+    playerCodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        tryAddPlayerCode();
+      }
+    });
+    collectDoneBtn.addEventListener("click", startJudging);
+
+    // Judge Overlay Events
+    judgeWhiteCard.addEventListener("click", nextJudgeWhite);
+    judgeCloseBtn.addEventListener("click", () => closeJudgeOverlay(false));
+    judgeNextRoundBtn.addEventListener("click", () => closeJudgeOverlay(true));
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (judgeOverlay.classList.contains("open")) {
+        if (e.code === "Space" || e.key === "ArrowRight") {
+          e.preventDefault();
+          nextJudgeWhite();
+        } else if (e.key === "Escape") {
+          closeJudgeOverlay(false);
+        }
+        return;
+      }
+      if (
+        modalBackdrop.classList.contains("open") ||
+        mpBackdrop.classList.contains("open") ||
+        collectBackdrop.classList.contains("open")
+      ) {
+        if (e.key === "Escape") {
+          closeSheet();
+          closeMpSheet();
+          closeCollectSheet();
+        }
+        return;
+      }
+      if (e.code === "Space" || e.key === "Enter") {
+        e.preventDefault();
+        drawCard();
+      } else if (e.key.toLowerCase() === "s") {
+        toggleDeck();
+      } else if (e.key.toLowerCase() === "i") {
+        openSheet();
+      } else if (e.key.toLowerCase() === "m") {
+        openMpSheet();
+      } else if (e.key.toLowerCase() === "j" && sessionCode) {
+        openCollectSheet();
+      }
+    });
+
+    // Support ?deck=Ultimate&code=4829 URL parameters
+    async function initFromParams() {
+      const params = new URLSearchParams(window.location.search);
+      const paramDeck = params.get("deck");
+      const paramCode = params.get("code") || params.get("session");
+
+      if (paramDeck) {
+        if (/^https?:\/\//i.test(paramDeck)) {
+          deckUrlInput.value = paramDeck;
+          await fetchDeck(paramDeck, "custom-url", "Custom deck");
+        } else {
+          const list = await discoverDecks();
+          const target = paramDeck.toLowerCase().replace(/\.deck$/i, "");
+          const match = list.find(
+            (d) =>
+              d.file.toLowerCase().replace(/\.deck$/i, "") === target ||
+              d.name.toLowerCase() === target
+          );
+          if (match) {
+            await fetchDeck(match.url, match.id, match.name);
+          }
+        }
+      }
+
+      if (paramCode) {
+        setSessionCode(paramCode);
+      }
+    }
+
+    setActiveCards(defaultWhiteCards, defaultBlackCards, "Default Set");
+    updateTheme();
+    updateDeckMeta();
+    updateMultiplayerUI();
+    discoverDecks().then(initFromParams);
+  </script>
+</body>
+</html>
