@@ -4,8 +4,9 @@ layout: null
 [
 {%- assign first = true -%}
 {%- for file in site.static_files -%}
-  {%- assign ext = file.extname | downcase -%}
-  {%- if file.path contains "/taps/decks/" and ext == ".deck" -%}
+  {%- assign path_lower = file.path | downcase -%}
+  {%- assign ext_lower = file.extname | downcase -%}
+  {%- if path_lower contains "/taps/decks/" and ext_lower == ".deck" -%}
     {%- unless first -%},{%- endunless -%}
     {%- assign first = false -%}
     {"name":{{ file.basename | jsonify }},"file":{{ file.name | jsonify }},"url":{{ file.path | jsonify }}}
