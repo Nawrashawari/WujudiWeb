@@ -17,7 +17,8 @@
       --sheet-bg: #ffffff;
       --sheet-text: #111111;
       --sheet-muted: #666666;
-      --sheet-border: #dcdcdc;
+      --sheet-surface: #f2f2f7;
+      --sheet-border: #e2e2e7;
     }
 
     body.white-deck {
@@ -131,7 +132,7 @@
       display: block;
     }
 
-    /* Import Deck Sheet */
+    /* Deck Picker Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -153,10 +154,12 @@
     .sheet {
       width: 100%;
       max-width: 460px;
+      max-height: 86dvh;
+      overflow-y: auto;
       background: var(--sheet-bg);
       color: var(--sheet-text);
       border-radius: 28px 28px 0 0;
-      padding: 24px 22px max(28px, env(safe-area-inset-bottom));
+      padding: 22px 20px max(24px, env(safe-area-inset-bottom));
       transform: translateY(100%);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       text-align: center;
@@ -180,19 +183,138 @@
       }
     }
 
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
     .sheet h2 {
-      margin: 0 0 16px;
+      margin: 0;
       font-size: 1.15rem;
       font-weight: 600;
     }
 
+    .close-btn {
+      background: var(--sheet-surface);
+      color: var(--sheet-text);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .deck-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .deck-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--sheet-border);
+      background: var(--sheet-surface);
+      color: var(--sheet-text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .deck-item:active {
+      transform: scale(0.985);
+    }
+
+    .deck-item.active {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    .deck-item:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .deck-item-meta {
+      font-size: 0.78rem;
+      color: var(--sheet-muted);
+      white-space: nowrap;
+    }
+
+    .deck-item.active .deck-item-meta {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .deck-list-status {
+      font-size: 0.84rem;
+      color: var(--sheet-muted);
+      text-align: center;
+      padding: 10px 8px;
+    }
+
+    .custom-section {
+      border-top: 1px solid var(--sheet-border);
+      padding-top: 14px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .custom-section summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--sheet-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .custom-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .custom-section summary::after {
+      content: "+";
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+
+    .custom-section[open] summary::after {
+      content: "−";
+    }
+
+    .custom-body {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .url-input {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
+      padding: 11px 13px;
+      font-size: 0.95rem;
       border: 1px solid var(--sheet-border);
       border-radius: 10px;
-      margin-bottom: 14px;
       outline: none;
       font-family: inherit;
     }
@@ -201,17 +323,15 @@
       border-color: #007aff;
     }
 
-    .sheet-actions {
+    .custom-actions {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
     }
 
     .sheet-btn {
-      width: 100%;
-      padding: 12px 16px;
-      font-size: 1rem;
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 0.92rem;
       font-weight: 500;
       border-radius: 12px;
       border: none;
@@ -230,44 +350,28 @@
     }
 
     .btn-secondary {
-      background: #f2f2f7;
-      color: #111111;
+      background: var(--sheet-surface);
+      color: var(--sheet-text);
     }
 
-    .btn-cancel {
-      background: transparent;
-      color: #007aff;
-    }
-
-    .file-row {
+    .sheet-footer {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
-    }
-
-    .file-row .sheet-btn {
-      flex: 1;
-      font-size: 0.9rem;
-      padding: 10px 12px;
-    }
-
-    .guide-text {
-      margin: 6px 0 4px;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       color: var(--sheet-muted);
+      padding-top: 4px;
     }
 
-    .guide-link {
-      display: inline-block;
+    .sheet-footer a {
       color: #007aff;
-      text-decoration: underline;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
+      text-decoration: none;
     }
 
-    .status-note {
-      font-size: 0.8rem;
-      color: var(--sheet-muted);
-      margin-top: 8px;
+    .sheet-footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -280,16 +384,15 @@
       class="card"
       role="button"
       tabindex="0"
-      aria-label="Draw card. Hold for 1 second to import a custom deck."
+      aria-label="Draw card. Hold for 1 second to choose or import a deck."
     >
-      <div id="cardText" class="card-text">Tap to play with default set. Hold to import deck.</div>
+      <div id="cardText" class="card-text">Tap to play with default set. Hold to choose a deck.</div>
     </div>
 
     <div class="spacer"></div>
 
     <div class="bottom-bar">
       <button id="switchBtn" class="switch-btn" aria-label="Switch between black and white decks" title="Switch deck">
-        <!-- SF Symbol rectangle.stack equivalent -->
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="8" y="18" width="32" height="22" rx="5" />
           <path d="M13 12.5H35" />
@@ -299,44 +402,52 @@
     </div>
   </main>
 
-  <!-- Deck Importer Sheet -->
+  <!-- Deck Selector Sheet -->
   <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-      <h2 id="sheetTitle">Enter Deck URL</h2>
-      <input
-        id="deckUrlInput"
-        class="url-input"
-        type="url"
-        placeholder="https://raw.githubusercontent.com/.../deck.deck"
-        autocomplete="off"
-        autocapitalize="off"
-        spellcheck="false"
-      />
-      <div class="sheet-actions">
-        <button id="loadDeckBtn" class="sheet-btn btn-primary">Load Deck</button>
-        <div class="file-row">
-          <button id="loadUltimateBtn" class="sheet-btn btn-secondary">Load Ultimate Deck</button>
-          <button id="uploadFileBtn" class="sheet-btn btn-secondary">Upload .deck</button>
-        </div>
-        <button id="resetDeckBtn" class="sheet-btn btn-secondary" style="display: none;">Reset to Default Deck</button>
-        <button id="cancelBtn" class="sheet-btn btn-cancel">Cancel</button>
+      <div class="sheet-header">
+        <h2 id="sheetTitle">Choose a Deck</h2>
+        <button id="cancelBtn" class="close-btn" type="button">Done</button>
       </div>
-      <input id="fileInput" type="file" accept=".deck,.txt,.js" hidden />
 
-      <p class="guide-text">Learn how to create custom decks</p>
-      <a
-        class="guide-link"
-        href="https://github.com/Nawrashawari/Decks/blob/main/README.md"
-        target="_blank"
-        rel="noopener noreferrer"
-      >View Custom Deck Guide</a>
-      <div id="deckCountNote" class="status-note"></div>
+      <div id="deckList" class="deck-list" role="listbox" aria-label="Available decks"></div>
+
+      <details class="custom-section">
+        <summary>Import from URL or file</summary>
+        <div class="custom-body">
+          <input
+            id="deckUrlInput"
+            class="url-input"
+            type="url"
+            placeholder="https://raw.githubusercontent.com/.../deck.deck"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+          <div class="custom-actions">
+            <button id="loadDeckBtn" class="sheet-btn btn-primary" type="button">Load URL</button>
+            <button id="uploadFileBtn" class="sheet-btn btn-secondary" type="button">Upload .deck</button>
+          </div>
+          <input id="fileInput" type="file" accept=".deck,.txt,.js" hidden />
+        </div>
+      </details>
+
+      <div class="sheet-footer">
+        <span id="deckCountNote"></span>
+        <span>
+          <a href="https://github.com/Nawrashawari/Decks/blob/main/README.md" target="_blank" rel="noopener noreferrer">Deck Guide</a>
+          ·
+          <a href="/">Wujudi</a>
+        </span>
+      </div>
     </div>
   </div>
 
   <script>
-    const ULTIMATE_DECK_URL =
-      "https://raw.githubusercontent.com/Nawrashawari/Decks/refs/heads/main/Ultimate.deck";
+    // Optional fallback if your repo uses .nojekyll instead of Jekyll's decks.json:
+    // Set this to "username/repo-name" for your wujudi.com repository.
+    const GITHUB_REPO = "Nawrashawari/Nawrashawari.github.io";
+    const DECKS_FOLDER = "taps/decks";
 
     const defaultWhiteCards = [
       "A surprise party for one.",
@@ -445,24 +556,33 @@
     let currentDeck = "black";
     let whiteCardResponses = [...defaultWhiteCards];
     let blackCardResponses = [...defaultBlackCards];
-    let isCustomDeck = false;
+    let activeDeckId = "default";
+    let availableDecks = [];
+    let decksLoaded = false;
+    let decksLoading = false;
 
     const cardEl = document.getElementById("card");
     const cardTextEl = document.getElementById("cardText");
     const switchBtn = document.getElementById("switchBtn");
     const themeColorMeta = document.getElementById("themeColorMeta");
     const modalBackdrop = document.getElementById("modalBackdrop");
+    const deckListEl = document.getElementById("deckList");
     const deckUrlInput = document.getElementById("deckUrlInput");
     const loadDeckBtn = document.getElementById("loadDeckBtn");
-    const loadUltimateBtn = document.getElementById("loadUltimateBtn");
     const uploadFileBtn = document.getElementById("uploadFileBtn");
-    const resetDeckBtn = document.getElementById("resetDeckBtn");
     const cancelBtn = document.getElementById("cancelBtn");
     const fileInput = document.getElementById("fileInput");
     const deckCountNote = document.getElementById("deckCountNote");
 
     function haptic() {
       if (navigator.vibrate) navigator.vibrate(20);
+    }
+
+    function formatDeckName(rawName) {
+      return rawName
+        .replace(/\.deck$/i, "")
+        .replace(/[_-]+/g, " ")
+        .trim();
     }
 
     function getRandomResponse(deck) {
@@ -490,37 +610,55 @@
 
     function updateDeckMeta() {
       deckCountNote.textContent =
-        `Loaded: ${blackCardResponses.length.toLocaleString()} black • ${whiteCardResponses.length.toLocaleString()} white`;
-      resetDeckBtn.style.display = isCustomDeck ? "block" : "none";
+        `${blackCardResponses.length.toLocaleString()} black · ${whiteCardResponses.length.toLocaleString()} white`;
     }
 
-    function openSheet() {
-      updateDeckMeta();
-      modalBackdrop.classList.add("open");
-      modalBackdrop.setAttribute("aria-hidden", "false");
-    }
-
-    function closeSheet() {
-      modalBackdrop.classList.remove("open");
-      modalBackdrop.setAttribute("aria-hidden", "true");
-    }
-
+    // Quote-aware parser: handles [brackets], commas, and escaped quotes inside card text
     function extractCards(content, keyword) {
-      const regex = new RegExp(keyword + "\\s*=\\s*\\[([\\s\\S]*?)\\]");
-      const match = content.match(regex);
+      const startRegex = new RegExp("\\b" + keyword + "\\s*=\\s*\\[");
+      const match = startRegex.exec(content);
       if (!match) return null;
 
       const cards = [];
-      const stringRegex = /"((?:\\.|[^"\\])*)"/g;
-      let m;
-      while ((m = stringRegex.exec(match[1])) !== null) {
-        const cleaned = m[1].replace(/\\"/g, '"').replace(/\\n/g, "\n").trim();
-        if (cleaned) cards.push(cleaned);
+      let i = match.index + match[0].length;
+      const len = content.length;
+
+      while (i < len) {
+        const ch = content[i];
+
+        if (ch === "]") break;
+
+        if (ch === '"' || ch === "'") {
+          const quote = ch;
+          i++;
+          let str = "";
+          while (i < len) {
+            const c = content[i];
+            if (c === "\\" && i + 1 < len) {
+              const next = content[i + 1];
+              if (next === "n") str += "\n";
+              else if (next === "t") str += "\t";
+              else str += next;
+              i += 2;
+            } else if (c === quote) {
+              i++;
+              break;
+            } else {
+              str += c;
+              i++;
+            }
+          }
+          const cleaned = str.trim();
+          if (cleaned) cards.push(cleaned);
+        } else {
+          i++;
+        }
       }
+
       return cards.length ? cards : null;
     }
 
-    function parseAndApplyDeck(fileContents, sourceLabel) {
+    function parseAndApplyDeck(fileContents, deckId, displayName) {
       const newWhite = extractCards(fileContents, "whiteCardResponses");
       const newBlack = extractCards(fileContents, "blackCardResponses");
 
@@ -531,23 +669,25 @@
 
       whiteCardResponses = newWhite;
       blackCardResponses = newBlack;
-      isCustomDeck = true;
-      cardTextEl.textContent = sourceLabel || "Deck loaded successfully!";
+      activeDeckId = deckId;
+      cardTextEl.textContent = `${displayName} loaded! Tap to draw.`;
       haptic();
+      updateDeckMeta();
+      renderDeckList();
       closeSheet();
       return true;
     }
 
-    async function fetchDeck(urlString) {
+    async function fetchDeck(urlString, deckId = "custom", displayName = "Custom deck") {
       const trimmed = (urlString || "").trim();
       if (!trimmed) {
         alert("Invalid URL.");
         return;
       }
 
-      let parsedUrl;
+      let resolvedUrl;
       try {
-        parsedUrl = new URL(trimmed);
+        resolvedUrl = new URL(trimmed, window.location.href).toString();
       } catch {
         alert("Invalid URL.");
         return;
@@ -555,22 +695,149 @@
 
       loadDeckBtn.disabled = true;
       loadDeckBtn.textContent = "Loading...";
-      loadUltimateBtn.disabled = true;
 
       try {
-        const res = await fetch(parsedUrl.toString());
+        const res = await fetch(resolvedUrl);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
-        parseAndApplyDeck(text, "Deck loaded successfully!");
+        parseAndApplyDeck(text, deckId, displayName);
       } catch (err) {
-        alert(
-          `Failed to load deck: ${err.message}\n\nNote: Web browsers require CORS-enabled hosts like raw.githubusercontent.com. For other files, use "Upload .deck".`
-        );
+        alert(`Failed to load deck: ${err.message}`);
       } finally {
         loadDeckBtn.disabled = false;
-        loadDeckBtn.textContent = "Load Deck";
-        loadUltimateBtn.disabled = false;
+        loadDeckBtn.textContent = "Load URL";
       }
+    }
+
+    async function discoverDecks() {
+      if (decksLoaded || decksLoading) return availableDecks;
+      decksLoading = true;
+      renderDeckList();
+
+      let list = null;
+
+      // 1. Primary: Jekyll-generated /taps/decks.json (zero rate limits, auto-updates on push)
+      try {
+        const manifestUrl = new URL("decks.json", window.location.href).toString();
+        const res = await fetch(manifestUrl, { cache: "no-cache" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            list = data.map((d) => ({
+              id: `folder:${d.file}`,
+              name: formatDeckName(d.name || d.file),
+              file: d.file,
+              url: encodeURI(d.url)
+            }));
+          }
+        }
+      } catch {
+        // Fall through to GitHub API fallback
+      }
+
+      // 2. Fallback: GitHub Contents API (if repo uses .nojekyll)
+      if (list === null && GITHUB_REPO) {
+        try {
+          const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${DECKS_FOLDER}`;
+          const res = await fetch(apiUrl);
+          if (res.ok) {
+            const items = await res.json();
+            if (Array.isArray(items)) {
+              list = items
+                .filter((item) => item.type === "file" && item.name.toLowerCase().endsWith(".deck"))
+                .map((item) => ({
+                  id: `folder:${item.name}`,
+                  name: formatDeckName(item.name),
+                  file: item.name,
+                  url: new URL(`decks/${encodeURIComponent(item.name)}`, window.location.href).toString()
+                }));
+            }
+          }
+        } catch {
+          list = [];
+        }
+      }
+
+      availableDecks = (list || []).sort((a, b) => a.name.localeCompare(b.name));
+      decksLoaded = true;
+      decksLoading = false;
+      renderDeckList();
+      return availableDecks;
+    }
+
+    function renderDeckList() {
+      deckListEl.innerHTML = "";
+
+      // Built-in default set
+      const defaultBtn = document.createElement("button");
+      defaultBtn.type = "button";
+      defaultBtn.className = `deck-item${activeDeckId === "default" ? " active" : ""}`;
+      defaultBtn.innerHTML = `
+        <span>Default Set</span>
+        <span class="deck-item-meta">${activeDeckId === "default" ? "Active" : "Built-in"}</span>
+      `;
+      defaultBtn.addEventListener("click", () => {
+        whiteCardResponses = [...defaultWhiteCards];
+        blackCardResponses = [...defaultBlackCards];
+        activeDeckId = "default";
+        cardTextEl.textContent = "Default set loaded! Tap to draw.";
+        haptic();
+        updateDeckMeta();
+        renderDeckList();
+        closeSheet();
+      });
+      deckListEl.appendChild(defaultBtn);
+
+      if (decksLoading) {
+        const status = document.createElement("div");
+        status.className = "deck-list-status";
+        status.textContent = "Loading decks...";
+        deckListEl.appendChild(status);
+        return;
+      }
+
+      if (!availableDecks.length) {
+        const status = document.createElement("div");
+        status.className = "deck-list-status";
+        status.textContent = "No .deck files found in /taps/decks/ yet.";
+        deckListEl.appendChild(status);
+        return;
+      }
+
+      for (const deck of availableDecks) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = activeDeckId === deck.id;
+        btn.className = `deck-item${isActive ? " active" : ""}`;
+        btn.innerHTML = `
+          <span></span>
+          <span class="deck-item-meta">${isActive ? "Active" : ".deck"}</span>
+        `;
+        btn.firstElementChild.textContent = deck.name;
+
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          btn.lastElementChild.textContent = "Loading...";
+          await fetchDeck(deck.url, deck.id, deck.name);
+          btn.disabled = false;
+          renderDeckList();
+        });
+
+        deckListEl.appendChild(btn);
+      }
+    }
+
+    function openSheet() {
+      updateDeckMeta();
+      discoverDecks();
+      renderDeckList();
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSheet() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
     }
 
     // Tap & 1-second Long Press handling
@@ -611,33 +878,19 @@
     cardEl.addEventListener("pointercancel", () => cancelPress(false));
     cardEl.addEventListener("pointerleave", () => cancelPress(false));
 
-    // Switch deck button
     switchBtn.addEventListener("click", toggleDeck);
 
-    // Sheet buttons
-    loadDeckBtn.addEventListener("click", () => fetchDeck(deckUrlInput.value));
-    loadUltimateBtn.addEventListener("click", () => {
-      deckUrlInput.value = ULTIMATE_DECK_URL;
-      fetchDeck(ULTIMATE_DECK_URL);
-    });
-
+    loadDeckBtn.addEventListener("click", () => fetchDeck(deckUrlInput.value, "custom-url", "Custom deck"));
     uploadFileBtn.addEventListener("click", () => fileInput.click());
+
     fileInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => parseAndApplyDeck(reader.result, "Deck loaded successfully!");
+      reader.onload = () => parseAndApplyDeck(reader.result, `file:${file.name}`, formatDeckName(file.name));
       reader.onerror = () => alert("Failed to read deck file.");
       reader.readAsText(file);
       fileInput.value = "";
-    });
-
-    resetDeckBtn.addEventListener("click", () => {
-      whiteCardResponses = [...defaultWhiteCards];
-      blackCardResponses = [...defaultBlackCards];
-      isCustomDeck = false;
-      cardTextEl.textContent = "Default deck restored.";
-      closeSheet();
     });
 
     cancelBtn.addEventListener("click", closeSheet);
@@ -646,10 +899,9 @@
     });
 
     deckUrlInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") fetchDeck(deckUrlInput.value);
+      if (e.key === "Enter") fetchDeck(deckUrlInput.value, "custom-url", "Custom deck");
     });
 
-    // Keyboard shortcuts for desktop
     document.addEventListener("keydown", (e) => {
       if (modalBackdrop.classList.contains("open")) {
         if (e.key === "Escape") closeSheet();
@@ -665,15 +917,33 @@
       }
     });
 
-    // Auto-load deck if ?deck=<url> is present
-    const params = new URLSearchParams(window.location.search);
-    const paramDeck = params.get("deck");
-    if (paramDeck) {
-      deckUrlInput.value = paramDeck;
-      fetchDeck(paramDeck);
+    // Support ?deck=Ultimate (from /taps/decks/) OR ?deck=https://...
+    async function initFromParams() {
+      const params = new URLSearchParams(window.location.search);
+      const paramDeck = params.get("deck");
+      if (!paramDeck) return;
+
+      if (/^https?:\/\//i.test(paramDeck)) {
+        deckUrlInput.value = paramDeck;
+        fetchDeck(paramDeck, "custom-url", "Custom deck");
+        return;
+      }
+
+      const list = await discoverDecks();
+      const target = paramDeck.toLowerCase().replace(/\.deck$/i, "");
+      const match = list.find(
+        (d) =>
+          d.file.toLowerCase().replace(/\.deck$/i, "") === target ||
+          d.name.toLowerCase() === target
+      );
+      if (match) {
+        fetchDeck(match.url, match.id, match.name);
+      }
     }
 
     updateTheme();
+    updateDeckMeta();
+    discoverDecks().then(initFromParams);
   </script>
 </body>
 </html>
